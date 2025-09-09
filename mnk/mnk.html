@@ -1,0 +1,170 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 600px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+             #config {
+                 float: left;
+                 width: 400px;
+                 height: 600px;
+             }
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+            <div id="config"></div>
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#97c2fc", "id": "Shadow of the Destroyer", "label": "Shadow of the Destroyer", "shape": "dot", "title": "before (2.03)\n    - Rockbreaker: 0.3 (42)\n- Meditation/Enlight: 0.24 (34)\n- Perfect Balance: 0.15 (21)\n    after (2.08)\n    - Four-Point Fury: 0.34 (50)\n- Meditation/Enlight: 0.24 (35)\n- Perfect Balance: 0.1 (14)", "value": 160}, {"color": "pink", "id": "Perfect Balance", "label": "Perfect Balance", "shape": "dot", "title": "before (1.99)\n    - Dragon Kick: 0.34 (85)\n- Leaping Opo: 0.26 (66)\n- Forbidden: 0.11 (27)\n    after (1.96)\n    - Leaping Opo: 0.29 (72)\n- Dragon Kick: 0.29 (72)\n- Forbidden: 0.16 (41)", "value": 253}, {"color": "pink", "id": "Brotherhood", "label": "Brotherhood", "shape": "dot", "title": "before (1.94)\n    - Dragon Kick: 0.36 (31)\n- Leaping Opo: 0.26 (22)\n- Twin Snakes: 0.06 (5)\n    after (1.05)\n    - Fire: 0.74 (64)\n- Pouncing Coeurl: 0.07 (6)\n- Leaping Opo: 0.05 (4)", "value": 86}, {"color": "pink", "id": "Fire", "label": "Fire", "shape": "dot", "title": "before (2.39)\n    - Brotherhood: 0.22 (64)\n- Forbidden: 0.16 (47)\n- Dragon Kick: 0.15 (43)\n    after (2.03)\n    - Dragon Kick: 0.31 (91)\n- Leaping Opo: 0.26 (77)\n- Forbidden: 0.11 (33)", "value": 307}, {"color": "#97c2fc", "id": "Meditation/Enlight", "label": "Meditation/Enlight", "shape": "dot", "title": "before (1.92)\n    - Shadow of the Destroyer: 0.41 (35)\n- Four-Point Fury: 0.15 (13)\n- Rockbreaker: 0.11 (9)\n    after (1.98)\n    - Shadow of the Destroyer: 0.4 (34)\n- Four-Point Fury: 0.18 (15)\n- Rockbreaker: 0.09 (8)", "value": 90}, {"color": "pink", "id": "Wind", "label": "Wind", "shape": "dot", "title": "before (2.51)\n    - Leaping Opo: 0.2 (39)\n- Dragon Kick: 0.16 (32)\n- Forbidden: 0.12 (24)\n    after (2.55)\n    - Forbidden: 0.17 (34)\n- Masterful Blitz: 0.12 (23)\n- Dragon Kick: 0.12 (23)", "value": 218}, {"color": "pink", "id": "Masterful Blitz", "label": "Masterful Blitz", "shape": "dot", "title": "before (2.16)\n    - Forbidden: 0.39 (97)\n- Dragon Kick: 0.13 (32)\n- Wind: 0.09 (23)\n    after (1.83)\n    - Leaping Opo: 0.28 (69)\n- Dragon Kick: 0.25 (63)\n- Forbidden: 0.25 (61)", "value": 249}, {"color": "#97c2fc", "id": "Four-Point Fury", "label": "Four-Point Fury", "shape": "dot", "title": "before (1.38)\n    - Shadow of the Destroyer: 0.6 (50)\n- Meditation/Enlight: 0.18 (15)\n- Wind: 0.05 (4)\n    after (1.49)\n    - Rockbreaker: 0.6 (50)\n- Meditation/Enlight: 0.15 (13)\n- Shadow of the Destroyer: 0.04 (3)", "value": 84}, {"color": "#97c2fc", "id": "Rockbreaker", "label": "Rockbreaker", "shape": "dot", "title": "before (1.28)\n    - Four-Point Fury: 0.67 (50)\n- Meditation/Enlight: 0.11 (8)\n- Perfect Balance: 0.05 (4)\n    after (1.56)\n    - Shadow of the Destroyer: 0.57 (42)\n- Meditation/Enlight: 0.12 (9)\n- Perfect Balance: 0.07 (5)", "value": 75}, {"color": "pink", "id": "Twin Snakes", "label": "Twin Snakes", "shape": "dot", "title": "before (1.54)\n    - Leaping Opo: 0.38 (168)\n- Dragon Kick: 0.33 (146)\n- Forbidden: 0.15 (66)\n    after (1.6)\n    - Pouncing Coeurl: 0.47 (206)\n- Demolish: 0.24 (107)\n- True North: 0.09 (40)", "value": 440}, {"color": "pink", "id": "Forbidden", "label": "Forbidden", "shape": "dot", "title": "before (2.14)\n    - Leaping Opo: 0.35 (241)\n- Dragon Kick: 0.16 (109)\n- Masterful Blitz: 0.09 (61)\n    after (2.22)\n    - Dragon Kick: 0.22 (151)\n- Leaping Opo: 0.18 (128)\n- Masterful Blitz: 0.14 (97)", "value": 742}, {"color": "#97c2fc", "id": "Form Shift", "label": "Form Shift", "shape": "dot", "title": "before (1.16)\n    - Forbidden: 0.73 (27)\n- Shadow of the Destroyer: 0.05 (2)\n- Six-Sided Star: 0.05 (2)\n    after (1.89)\n    - Leaping Opo: 0.26 (10)\n- Shadow of the Destroyer: 0.23 (9)\n- Dragon Kick: 0.18 (7)", "value": 49}, {"color": "pink", "id": "Dragon Kick", "label": "Dragon Kick", "shape": "dot", "title": "before (2.1)\n    - Pouncing Coeurl: 0.25 (202)\n- Forbidden: 0.19 (151)\n- Demolish: 0.13 (104)\n    after (2.23)\n    - Rising Raptor: 0.24 (198)\n- Twin Snakes: 0.18 (146)\n- Forbidden: 0.13 (109)", "value": 819}, {"color": "#97c2fc", "id": "Rising Raptor", "label": "Rising Raptor", "shape": "dot", "title": "before (1.39)\n    - Dragon Kick: 0.46 (198)\n- Leaping Opo: 0.31 (134)\n- Forbidden: 0.1 (44)\n    after (1.75)\n    - Pouncing Coeurl: 0.42 (183)\n- Demolish: 0.24 (104)\n- Forbidden: 0.08 (34)", "value": 431}, {"color": "pink", "id": "Leaping Opo", "label": "Leaping Opo", "shape": "dot", "title": "before (2.11)\n    - Pouncing Coeurl: 0.25 (204)\n- Forbidden: 0.16 (128)\n- Demolish: 0.13 (107)\n    after (1.97)\n    - Forbidden: 0.3 (241)\n- Twin Snakes: 0.21 (168)\n- Rising Raptor: 0.17 (134)", "value": 815}, {"color": "pink", "id": "Demolish", "label": "Demolish", "shape": "dot", "title": "before (1.66)\n    - Twin Snakes: 0.36 (107)\n- Rising Raptor: 0.35 (104)\n- True North: 0.11 (32)\n    after (1.7)\n    - Leaping Opo: 0.36 (107)\n- Dragon Kick: 0.35 (104)\n- Forbidden: 0.09 (26)", "value": 294}, {"color": "#97c2fc", "id": "Pouncing Coeurl", "label": "Pouncing Coeurl", "shape": "dot", "title": "before (1.82)\n    - Twin Snakes: 0.36 (206)\n- Rising Raptor: 0.32 (183)\n- True North: 0.07 (42)\n    after (1.71)\n    - Leaping Opo: 0.36 (204)\n- Dragon Kick: 0.36 (202)\n- Forbidden: 0.08 (43)", "value": 569}, {"color": "#97c2fc", "id": "Leg Sweep", "label": "Leg Sweep", "shape": "dot", "title": "before (1.83)\n    - Six-Sided Star: 0.33 (3)\n- Leaping Opo: 0.11 (1)\n- Dragon Kick: 0.11 (1)\n    after (1.47)\n    - Fire: 0.43 (3)\n- Earth: 0.14 (1)\n- Rockbreaker: 0.14 (1)", "value": 9}, {"color": "#97c2fc", "id": "Six-Sided Star", "label": "Six-Sided Star", "shape": "dot", "title": "before (2.21)\n    - Pouncing Coeurl: 0.18 (8)\n- Leaping Opo: 0.16 (7)\n- Forbidden: 0.13 (6)\n    after (2.23)\n    - Forbidden: 0.32 (12)\n- Dragon Kick: 0.11 (4)\n- Pouncing Coeurl: 0.11 (4)", "value": 47}, {"color": "#97c2fc", "id": "Mantra", "label": "Mantra", "shape": "dot", "title": "before (2.31)\n    - Dragon Kick: 0.18 (8)\n- Pouncing Coeurl: 0.16 (7)\n- Twin Snakes: 0.16 (7)\n    after (2.38)\n    - Pouncing Coeurl: 0.18 (8)\n- Dragon Kick: 0.16 (7)\n- Leaping Opo: 0.16 (7)", "value": 44}, {"color": "#97c2fc", "id": "True North", "label": "True North", "shape": "dot", "title": "before (1.28)\n    - Twin Snakes: 0.46 (40)\n- Rising Raptor: 0.38 (33)\n- Dragon Kick: 0.06 (5)\n    after (1.2)\n    - Pouncing Coeurl: 0.48 (42)\n- Demolish: 0.37 (32)\n- Rising Raptor: 0.07 (6)", "value": 87}, {"color": "#97c2fc", "id": "Feint", "label": "Feint", "shape": "dot", "title": "before (2.17)\n    - Dragon Kick: 0.21 (12)\n- Leaping Opo: 0.2 (11)\n- Rising Raptor: 0.12 (7)\n    after (2.12)\n    - Pouncing Coeurl: 0.2 (11)\n- Twin Snakes: 0.18 (10)\n- Dragon Kick: 0.18 (10)", "value": 56}, {"color": "#97c2fc", "id": "Earth", "label": "Earth", "shape": "dot", "title": "before (2.37)\n    - Dragon Kick: 0.19 (13)\n- Pouncing Coeurl: 0.18 (12)\n- Leaping Opo: 0.12 (8)\n    after (2.42)\n    - Leaping Opo: 0.21 (14)\n- Dragon Kick: 0.16 (11)\n- Twin Snakes: 0.13 (9)", "value": 70}, {"color": "#97c2fc", "id": "Second Wind", "label": "Second Wind", "shape": "dot", "title": "before (2.22)\n    - Leaping Opo: 0.17 (3)\n- Dragon Kick: 0.17 (3)\n- Shadow of the Destroyer: 0.11 (2)\n    after (2.16)\n    - Rising Raptor: 0.22 (4)\n- Pouncing Coeurl: 0.17 (3)\n- Leaping Opo: 0.17 (3)", "value": 18}, {"color": "#97c2fc", "id": "Bloodbath", "label": "Bloodbath", "shape": "dot", "title": "before (2.29)\n    - Rising Raptor: 0.22 (6)\n- Dragon Kick: 0.15 (4)\n- Pouncing Coeurl: 0.15 (4)\n    after (2.03)\n    - Pouncing Coeurl: 0.22 (6)\n- Dragon Kick: 0.19 (5)\n- Masterful Blitz: 0.15 (4)", "value": 27}, {"color": "#97c2fc", "id": "Arm\u0027s Length", "label": "Arm\u0027s Length", "shape": "dot", "title": "before (1.5)\n    - Dragon Kick: 0.5 (5)\n- Rising Raptor: 0.1 (1)\n- Shadow of the Destroyer: 0.1 (1)\n    after (1.7)\n    - Leaping Opo: 0.3 (3)\n- Pouncing Coeurl: 0.2 (2)\n- Masterful Blitz: 0.2 (2)", "value": 10}]);
+                  edges = new vis.DataSet([{"color": "red", "from": "Brotherhood", "to": "Fire", "weight": 1, "width": 0.7441860465116279}, {"from": "Shadow of the Destroyer", "to": "Meditation/Enlight", "width": 0.2413793103448276}, {"from": "Shadow of the Destroyer", "to": "Four-Point Fury", "width": 0.3448275862068966}, {"from": "Four-Point Fury", "to": "Rockbreaker", "width": 0.5952380952380952}, {"from": "Forbidden", "to": "Form Shift", "width": 0.7297297297297297}, {"from": "Form Shift", "to": "Shadow of the Destroyer", "width": 0.23076923076923078}, {"from": "Rockbreaker", "to": "Shadow of the Destroyer", "width": 0.5675675675675675}, {"from": "Meditation/Enlight", "to": "Four-Point Fury", "width": 0.17647058823529413}, {"from": "Dragon Kick", "to": "Rising Raptor", "width": 0.24175824175824176}, {"from": "Form Shift", "to": "Leaping Opo", "width": 0.2564102564102564}, {"from": "Demolish", "to": "Dragon Kick", "width": 0.35374149659863946}, {"color": "red", "from": "Dragon Kick", "to": "Perfect Balance", "weight": 1, "width": 0.3359683794466403}, {"from": "Rising Raptor", "to": "Pouncing Coeurl", "width": 0.4245939675174014}, {"from": "Pouncing Coeurl", "to": "Leaping Opo", "width": 0.36106194690265486}, {"color": "red", "from": "Masterful Blitz", "to": "Dragon Kick", "weight": 1, "width": 0.2540322580645161}, {"color": "red", "from": "Fire", "to": "Leaping Opo", "weight": 1, "width": 0.26101694915254237}, {"from": "Leaping Opo", "to": "Wind", "width": 0.1989795918367347}, {"from": "Twin Snakes", "to": "Pouncing Coeurl", "width": 0.46924829157175396}, {"from": "Rising Raptor", "to": "Demolish", "width": 0.24129930394431554}, {"from": "Demolish", "to": "Leaping Opo", "width": 0.36394557823129253}, {"color": "red", "from": "Leaping Opo", "to": "Forbidden", "weight": 1, "width": 0.29679802955665024}, {"from": "Pouncing Coeurl", "to": "Dragon Kick", "width": 0.35752212389380533}, {"from": "Perfect Balance", "to": "Leaping Opo", "width": 0.2857142857142857}, {"from": "Dragon Kick", "to": "Brotherhood", "width": 0.36046511627906974}, {"from": "Masterful Blitz", "to": "Forbidden", "width": 0.24596774193548387}, {"from": "Forbidden", "to": "Dragon Kick", "width": 0.21820809248554912}, {"from": "Leg Sweep", "to": "Fire", "width": 0.42857142857142855}, {"from": "Six-Sided Star", "to": "Forbidden", "width": 0.32432432432432434}, {"from": "Form Shift", "to": "Dragon Kick", "width": 0.1794871794871795}, {"from": "Dragon Kick", "to": "Twin Snakes", "width": 0.17826617826617827}, {"from": "Twin Snakes", "to": "True North", "width": 0.45977011494252873}, {"from": "True North", "to": "Demolish", "width": 0.367816091954023}, {"from": "Leaping Opo", "to": "Rising Raptor", "width": 0.3116279069767442}, {"from": "True North", "to": "Pouncing Coeurl", "width": 0.4827586206896552}, {"color": "red", "from": "Masterful Blitz", "to": "Leaping Opo", "weight": 1, "width": 0.2782258064516129}, {"from": "Fire", "to": "Dragon Kick", "width": 0.30847457627118646}, {"color": "red", "from": "Twin Snakes", "to": "Demolish", "weight": 1, "width": 0.2437357630979499}, {"from": "Wind", "to": "Forbidden", "width": 0.17435897435897435}, {"from": "Leaping Opo", "to": "Twin Snakes", "width": 0.20689655172413793}, {"from": "Pouncing Coeurl", "to": "Earth", "width": 0.17647058823529413}, {"from": "Leaping Opo", "to": "Brotherhood", "width": 0.2558139534883721}, {"from": "Second Wind", "to": "Rising Raptor", "width": 0.2222222222222222}, {"from": "Feint", "to": "Pouncing Coeurl", "width": 0.19642857142857142}, {"from": "Earth", "to": "Leaping Opo", "width": 0.20588235294117646}, {"from": "Dragon Kick", "to": "Earth", "width": 0.19117647058823528}, {"from": "Leaping Opo", "to": "Feint", "width": 0.19642857142857142}, {"from": "Feint", "to": "Twin Snakes", "width": 0.17857142857142858}, {"from": "Arm\u0027s Length", "to": "Pouncing Coeurl", "width": 0.2}, {"from": "Rising Raptor", "to": "True North", "width": 0.3793103448275862}, {"from": "Bloodbath", "to": "Dragon Kick", "width": 0.18518518518518517}, {"from": "Dragon Kick", "to": "Arm\u0027s Length", "width": 0.5}, {"from": "Arm\u0027s Length", "to": "Masterful Blitz", "width": 0.2}, {"from": "Mantra", "to": "Pouncing Coeurl", "width": 0.18181818181818182}, {"from": "Pouncing Coeurl", "to": "Six-Sided Star", "width": 0.17777777777777778}, {"from": "Dragon Kick", "to": "Feint", "width": 0.21428571428571427}, {"from": "Rising Raptor", "to": "Bloodbath", "width": 0.2222222222222222}, {"from": "Bloodbath", "to": "Pouncing Coeurl", "width": 0.2222222222222222}, {"from": "Dragon Kick", "to": "Mantra", "width": 0.18181818181818182}, {"from": "Arm\u0027s Length", "to": "Leaping Opo", "width": 0.3}, {"from": "Six-Sided Star", "to": "Leg Sweep", "width": 0.3333333333333333}, {"color": "red", "from": "Perfect Balance", "to": "Twin Snakes", "weight": 1, "width": 0.5}, {"color": "red", "from": "Demolish", "to": "Brotherhood", "weight": 1, "width": 1.0}, {"color": "red", "from": "Wind", "to": "Masterful Blitz", "weight": 1, "width": 0.5}, {"color": "red", "from": "Dragon Kick", "to": "Wind", "weight": 1, "width": 0.25}, {"color": "red", "from": "Wind", "to": "Fire", "weight": 1, "width": 0.5}, {"color": "red", "from": "Dragon Kick", "to": "Leaping Opo", "weight": 1, "width": 0.25}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": true,
+        "filter": [
+            "physics"
+        ]
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+                  // if this network requires displaying the configure window,
+                  // put it in its div
+                  options.configure["container"] = document.getElementById("config");
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

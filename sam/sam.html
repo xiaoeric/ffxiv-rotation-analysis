@@ -1,0 +1,170 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 600px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+             #config {
+                 float: left;
+                 width: 400px;
+                 height: 600px;
+             }
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+            <div id="config"></div>
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "pink", "id": "Meikyo Shisui", "label": "Meikyo Shisui", "shape": "dot", "title": "before (2.28)\n    - Yukikaze: 0.38 (68)\n- Tsubame-gaeshi: 0.1 (19)\n- Kasha: 0.1 (19)\n    after (2.05)\n    - Gekko: 0.35 (65)\n- Kasha: 0.24 (44)\n- True North: 0.1 (18)", "value": 187}, {"color": "#97c2fc", "id": "Enpi", "label": "Enpi", "shape": "dot", "title": "before (2.61)\n    - Yukikaze: 0.15 (5)\n- Shifu: 0.12 (4)\n- Tsubame-gaeshi: 0.12 (4)\n    after (2.7)\n    - Fuko: 0.15 (5)\n- Tengentsu: 0.12 (4)\n- Gyofu: 0.09 (3)", "value": 43}, {"color": "#97c2fc", "id": "Mangetsu", "label": "Mangetsu", "shape": "dot", "title": "before (1.81)\n    - Fuko: 0.41 (29)\n- Meikyo Shisui: 0.16 (11)\n- Hissatsu: Kyuten: 0.14 (10)\n    after (2.01)\n    - Fuko: 0.28 (19)\n- Hissatsu: Kyuten: 0.25 (17)\n- Meikyo Shisui: 0.1 (7)", "value": 70}, {"color": "pink", "id": "Ikishoten/Zanshin", "label": "Ikishoten/Zanshin", "shape": "dot", "title": "before (2.56)\n    - Tsubame-gaeshi: 0.15 (25)\n- Gekko: 0.13 (21)\n- Ogi Namikiri: 0.12 (19)\n    after (2.21)\n    - Ogi Namikiri: 0.34 (55)\n- Iaijutsu: 0.15 (24)\n- Tsubame-gaeshi: 0.1 (16)", "value": 172}, {"color": "pink", "id": "Ogi Namikiri", "label": "Ogi Namikiri", "shape": "dot", "title": "before (1.95)\n    - Ikishoten/Zanshin: 0.43 (55)\n- Shoha: 0.15 (19)\n- Hissatsu: Shinten: 0.11 (14)\n    after (2.5)\n    - Shoha: 0.21 (27)\n- Ikishoten/Zanshin: 0.15 (19)\n- Hissatsu: Shinten: 0.1 (13)", "value": 261}, {"color": "#97c2fc", "id": "Oka", "label": "Oka", "shape": "dot", "title": "before (2.23)\n    - Fuko: 0.25 (17)\n- Hissatsu: Kyuten: 0.18 (12)\n- Tsubame-gaeshi: 0.09 (6)\n    after (1.98)\n    - Hissatsu: Kyuten: 0.27 (18)\n- Iaijutsu: 0.24 (16)\n- Fuko: 0.18 (12)", "value": 68}, {"color": "pink", "id": "Iaijutsu", "label": "Iaijutsu", "shape": "dot", "title": "before (2.55)\n    - Hissatsu: Shinten: 0.25 (140)\n- Yukikaze: 0.11 (63)\n- Kasha: 0.1 (55)\n    after (2.15)\n    - Tsubame-gaeshi: 0.34 (194)\n- Gyofu: 0.14 (81)\n- Shoha: 0.13 (72)", "value": 1134}, {"color": "#97c2fc", "id": "Hissatsu: Guren", "label": "Hissatsu: Guren", "shape": "dot", "title": "before (1.84)\n    - Fuko: 0.24 (4)\n- Oka: 0.18 (3)\n- Mangetsu: 0.18 (3)\n    after (1.87)\n    - Tsubame-gaeshi: 0.24 (4)\n- Ikishoten/Zanshin: 0.18 (3)\n- Iaijutsu: 0.18 (3)", "value": 17}, {"color": "#97c2fc", "id": "Fuko", "label": "Fuko", "shape": "dot", "title": "before (2.13)\n    - Mangetsu: 0.26 (19)\n- Tsubame-gaeshi: 0.18 (13)\n- Oka: 0.16 (12)\n    after (1.77)\n    - Mangetsu: 0.39 (29)\n- Oka: 0.23 (17)\n- Hissatsu: Kyuten: 0.14 (10)", "value": 76}, {"color": "pink", "id": "Gyofu", "label": "Gyofu", "shape": "dot", "title": "before (2.22)\n    - Hissatsu: Shinten: 0.22 (170)\n- Yukikaze: 0.15 (119)\n- Gekko: 0.12 (93)\n    after (1.86)\n    - Yukikaze: 0.29 (224)\n- Hissatsu: Shinten: 0.27 (210)\n- Shifu: 0.15 (120)", "value": 786}, {"color": "pink", "id": "Tsubame-gaeshi", "label": "Tsubame-gaeshi", "shape": "dot", "title": "before (1.97)\n    - Iaijutsu: 0.44 (194)\n- Shoha: 0.13 (55)\n- Hissatsu: Shinten: 0.11 (46)\n    after (2.63)\n    - Gyofu: 0.2 (87)\n- Hissatsu: Shinten: 0.13 (57)\n- Shoha: 0.11 (49)", "value": 436}, {"color": "#97c2fc", "id": "Arm\u0027s Length", "label": "Arm\u0027s Length", "shape": "dot", "title": "before (1.85)\n    - Fuko: 0.27 (3)\n- Gekko: 0.18 (2)\n- Shifu: 0.18 (2)\n    after (1.97)\n    - Iaijutsu: 0.27 (3)\n- Oka: 0.18 (2)\n- Jinpu: 0.09 (1)", "value": 11}, {"color": "pink", "id": "Shoha", "label": "Shoha", "shape": "dot", "title": "before (1.96)\n    - Iaijutsu: 0.33 (72)\n- Tsubame-gaeshi: 0.22 (49)\n- Ogi Namikiri: 0.12 (27)\n    after (2.19)\n    - Tsubame-gaeshi: 0.25 (55)\n- Gyofu: 0.18 (39)\n- Iaijutsu: 0.13 (28)", "value": 220}, {"color": "#97c2fc", "id": "Hissatsu: Kyuten", "label": "Hissatsu: Kyuten", "shape": "dot", "title": "before (1.82)\n    - Oka: 0.26 (18)\n- Mangetsu: 0.25 (17)\n- Fuko: 0.14 (10)\n    after (1.89)\n    - Iaijutsu: 0.28 (19)\n- Oka: 0.17 (12)\n- Mangetsu: 0.14 (10)", "value": 70}, {"color": "#97c2fc", "id": "Tengentsu", "label": "Tengentsu", "shape": "dot", "title": "before (2.59)\n    - Gyofu: 0.18 (41)\n- Gekko: 0.11 (25)\n- Yukikaze: 0.11 (25)\n    after (2.54)\n    - Gyofu: 0.17 (39)\n- Iaijutsu: 0.16 (36)\n- Yukikaze: 0.12 (27)", "value": 229}, {"color": "pink", "id": "Yukikaze", "label": "Yukikaze", "shape": "dot", "title": "before (1.57)\n    - Gyofu: 0.5 (224)\n- Hissatsu: Shinten: 0.23 (103)\n- Tengentsu: 0.06 (27)\n    after (1.87)\n    - Gyofu: 0.26 (119)\n- Hissatsu: Shinten: 0.26 (116)\n- Meikyo Shisui: 0.15 (68)", "value": 452}, {"color": "pink", "id": "Hissatsu: Shinten", "label": "Hissatsu: Shinten", "shape": "dot", "title": "before (2.17)\n    - Gyofu: 0.28 (210)\n- Yukikaze: 0.15 (116)\n- Gekko: 0.15 (111)\n    after (2.27)\n    - Gyofu: 0.23 (170)\n- Iaijutsu: 0.19 (140)\n- Yukikaze: 0.14 (103)", "value": 759}, {"color": "pink", "id": "Hissatsu: Senei", "label": "Hissatsu: Senei", "shape": "dot", "title": "before (2.41)\n    - Iaijutsu: 0.21 (28)\n- Gyofu: 0.15 (20)\n- Gekko: 0.12 (16)\n    after (2.17)\n    - Iaijutsu: 0.31 (41)\n- Tsubame-gaeshi: 0.17 (23)\n- Yukikaze: 0.11 (14)", "value": 133}, {"color": "#97c2fc", "id": "Shifu", "label": "Shifu", "shape": "dot", "title": "before (1.17)\n    - Gyofu: 0.63 (120)\n- Hissatsu: Shinten: 0.24 (46)\n- Tengentsu: 0.07 (13)\n    after (1.7)\n    - Kasha: 0.49 (92)\n- Hissatsu: Shinten: 0.17 (33)\n- True North: 0.13 (25)", "value": 189}, {"color": "pink", "id": "Kasha", "label": "Kasha", "shape": "dot", "title": "before (2.35)\n    - Shifu: 0.23 (92)\n- Hissatsu: Shinten: 0.14 (58)\n- True North: 0.11 (44)\n    after (2.17)\n    - Hissatsu: Shinten: 0.26 (105)\n- Gyofu: 0.23 (91)\n- Iaijutsu: 0.14 (55)", "value": 403}, {"color": "pink", "id": "Gekko", "label": "Gekko", "shape": "dot", "title": "before (2.23)\n    - Jinpu: 0.25 (109)\n- Meikyo Shisui: 0.15 (65)\n- Hissatsu: Shinten: 0.14 (61)\n    after (2.23)\n    - Hissatsu: Shinten: 0.25 (111)\n- Gyofu: 0.21 (93)\n- Iaijutsu: 0.11 (49)", "value": 438}, {"color": "#97c2fc", "id": "Jinpu", "label": "Jinpu", "shape": "dot", "title": "before (1.28)\n    - Gyofu: 0.54 (100)\n- Hissatsu: Shinten: 0.33 (61)\n- Tengentsu: 0.05 (10)\n    after (1.65)\n    - Gekko: 0.59 (109)\n- Hissatsu: Shinten: 0.14 (25)\n- True North: 0.08 (15)", "value": 184}, {"color": "#97c2fc", "id": "Second Wind", "label": "Second Wind", "shape": "dot", "title": "before (1.36)\n    - Tsubame-gaeshi: 0.5 (5)\n- Gyofu: 0.2 (2)\n- Iaijutsu: 0.1 (1)\n    after (1.89)\n    - Gyofu: 0.2 (2)\n- Bloodbath: 0.2 (2)\n- Yukikaze: 0.2 (2)", "value": 10}, {"color": "#97c2fc", "id": "Feint", "label": "Feint", "shape": "dot", "title": "before (2.16)\n    - Gyofu: 0.25 (13)\n- Gekko: 0.13 (7)\n- Kasha: 0.13 (7)\n    after (2.22)\n    - Gyofu: 0.19 (10)\n- Yukikaze: 0.19 (10)\n- Tengentsu: 0.17 (9)", "value": 52}, {"color": "pink", "id": "True North", "label": "True North", "shape": "dot", "title": "before (2.21)\n    - Shifu: 0.25 (25)\n- Meikyo Shisui: 0.18 (18)\n- Jinpu: 0.15 (15)\n    after (1.24)\n    - Gekko: 0.45 (46)\n- Kasha: 0.43 (44)\n- Gyofu: 0.03 (3)", "value": 103}, {"color": "#97c2fc", "id": "Leg Sweep", "label": "Leg Sweep", "shape": "dot", "title": "before (1.82)\n    - Gyofu: 0.29 (5)\n- Kasha: 0.29 (5)\n- Shifu: 0.12 (2)\n    after (1.58)\n    - Gyofu: 0.24 (4)\n- Hissatsu: Shinten: 0.24 (4)\n- Iaijutsu: 0.24 (4)", "value": 17}, {"color": "#97c2fc", "id": "Bloodbath", "label": "Bloodbath", "shape": "dot", "title": "before (1.74)\n    - Tsubame-gaeshi: 0.22 (2)\n- Second Wind: 0.22 (2)\n- Kasha: 0.22 (2)\n    after (1.43)\n    - Gyofu: 0.44 (4)\n- Kasha: 0.22 (2)\n- Oka: 0.11 (1)", "value": 9}, {"color": "#97c2fc", "id": "Hagakure", "label": "Hagakure", "shape": "dot", "title": "before (1.78)\n    - Fuko: 0.33 (4)\n- Hissatsu: Shinten: 0.17 (2)\n- Yukikaze: 0.17 (2)\n    after (2.15)\n    - Mangetsu: 0.18 (2)\n- Oka: 0.18 (2)\n- Meikyo Shisui: 0.09 (1)", "value": 12}, {"color": "#97c2fc", "id": "Meditate", "label": "Meditate", "shape": "dot", "title": "before (1.72)\n    - Gyofu: 0.27 (3)\n- Yukikaze: 0.18 (2)\n- Kasha: 0.18 (2)\n    after (1.8)\n    - Meikyo Shisui: 0.27 (3)\n- Tengentsu: 0.27 (3)\n- Jinpu: 0.09 (1)", "value": 11}]);
+                  edges = new vis.DataSet([{"from": "Ikishoten/Zanshin", "to": "Ogi Namikiri", "width": 0.3374233128834356}, {"from": "Oka", "to": "Iaijutsu", "width": 0.23880597014925373}, {"from": "Oka", "to": "Hissatsu: Guren", "width": 0.17647058823529413}, {"from": "Fuko", "to": "Mangetsu", "width": 0.3918918918918919}, {"from": "Tsubame-gaeshi", "to": "Fuko", "width": 0.17567567567567569}, {"from": "Fuko", "to": "Arm\u0027s Length", "width": 0.2727272727272727}, {"from": "Arm\u0027s Length", "to": "Iaijutsu", "width": 0.2727272727272727}, {"color": "red", "from": "Iaijutsu", "to": "Tsubame-gaeshi", "weight": 1, "width": 0.34275618374558303}, {"from": "Mangetsu", "to": "Hissatsu: Kyuten", "width": 0.2463768115942029}, {"from": "Hissatsu: Kyuten", "to": "Iaijutsu", "width": 0.2753623188405797}, {"from": "Tsubame-gaeshi", "to": "Gyofu", "width": 0.2013888888888889}, {"color": "red", "from": "Gyofu", "to": "Yukikaze", "weight": 1, "width": 0.28535031847133757}, {"from": "Gyofu", "to": "Hissatsu: Shinten", "width": 0.267515923566879}, {"from": "Hissatsu: Shinten", "to": "Yukikaze", "width": 0.22787610619469026}, {"from": "Gyofu", "to": "Shifu", "width": 0.6349206349206349}, {"from": "Shifu", "to": "Kasha", "width": 0.48677248677248675}, {"color": "red", "from": "Meikyo Shisui", "to": "Gekko", "weight": 1, "width": 0.34759358288770054}, {"from": "Tsubame-gaeshi", "to": "Shoha", "width": 0.22272727272727272}, {"color": "red", "from": "Kasha", "to": "Hissatsu: Shinten", "weight": 1, "width": 0.26184538653366585}, {"from": "Gekko", "to": "Hissatsu: Shinten", "width": 0.2545871559633027}, {"from": "Yukikaze", "to": "Meikyo Shisui", "width": 0.3756906077348066}, {"from": "Kasha", "to": "Gyofu", "width": 0.22693266832917705}, {"from": "Hissatsu: Shinten", "to": "Jinpu", "width": 0.33152173913043476}, {"from": "Tsubame-gaeshi", "to": "Second Wind", "width": 0.5}, {"from": "Second Wind", "to": "Gyofu", "width": 0.2}, {"from": "Feint", "to": "Gyofu", "width": 0.19230769230769232}, {"from": "Gyofu", "to": "Jinpu", "width": 0.5434782608695652}, {"from": "Shoha", "to": "Gyofu", "width": 0.17727272727272728}, {"from": "Hissatsu: Shinten", "to": "Shifu", "width": 0.24338624338624337}, {"from": "Jinpu", "to": "Gekko", "width": 0.592391304347826}, {"from": "Hissatsu: Senei", "to": "Iaijutsu", "width": 0.3082706766917293}, {"from": "Arm\u0027s Length", "to": "Oka", "width": 0.18181818181818182}, {"color": "red", "from": "Ogi Namikiri", "to": "Shoha", "weight": 1, "width": 0.2125984251968504}, {"from": "Oka", "to": "Hissatsu: Kyuten", "width": 0.26865671641791045}, {"from": "Mangetsu", "to": "Hissatsu: Guren", "width": 0.17647058823529413}, {"color": "red", "from": "True North", "to": "Gekko", "weight": 1, "width": 0.44660194174757284}, {"color": "red", "from": "Hissatsu: Shinten", "to": "Iaijutsu", "weight": 1, "width": 0.18543046357615894}, {"from": "Gyofu", "to": "Leg Sweep", "width": 0.29411764705882354}, {"from": "Feint", "to": "Tengentsu", "width": 0.17307692307692307}, {"from": "Iaijutsu", "to": "Shoha", "width": 0.32727272727272727}, {"color": "red", "from": "Gekko", "to": "Gyofu", "weight": 1, "width": 0.21330275229357798}, {"from": "Shifu", "to": "True North", "width": 0.24509803921568626}, {"from": "True North", "to": "Kasha", "width": 0.42718446601941745}, {"from": "Gyofu", "to": "Tengentsu", "width": 0.18141592920353983}, {"color": "red", "from": "Hissatsu: Senei", "to": "Tsubame-gaeshi", "weight": 1, "width": 0.17293233082706766}, {"from": "Tsubame-gaeshi", "to": "Bloodbath", "width": 0.2222222222222222}, {"from": "Bloodbath", "to": "Gyofu", "width": 0.4444444444444444}, {"from": "Meikyo Shisui", "to": "Kasha", "width": 0.23529411764705882}, {"from": "Oka", "to": "Fuko", "width": 0.1791044776119403}, {"from": "Fuko", "to": "Hissatsu: Guren", "width": 0.23529411764705882}, {"from": "Gekko", "to": "Arm\u0027s Length", "width": 0.18181818181818182}, {"from": "Fuko", "to": "Hagakure", "width": 0.3333333333333333}, {"from": "Hagakure", "to": "Mangetsu", "width": 0.18181818181818182}, {"from": "Hissatsu: Guren", "to": "Tsubame-gaeshi", "width": 0.23529411764705882}, {"color": "red", "from": "Meikyo Shisui", "to": "True North", "weight": 1, "width": 0.17647058823529413}, {"from": "Hissatsu: Guren", "to": "Ikishoten/Zanshin", "width": 0.17647058823529413}, {"from": "Hagakure", "to": "Oka", "width": 0.18181818181818182}, {"from": "Leg Sweep", "to": "Kasha", "width": 0.17647058823529413}, {"from": "Iaijutsu", "to": "Hissatsu: Guren", "width": 0.17647058823529413}, {"from": "Bloodbath", "to": "Kasha", "width": 0.2222222222222222}, {"from": "Second Wind", "to": "Bloodbath", "width": 0.2}, {"from": "Feint", "to": "Yukikaze", "width": 0.19230769230769232}, {"from": "Leg Sweep", "to": "Hissatsu: Shinten", "width": 0.23529411764705882}, {"from": "Gyofu", "to": "Meditate", "width": 0.2727272727272727}, {"from": "Shifu", "to": "Arm\u0027s Length", "width": 0.18181818181818182}, {"from": "Leg Sweep", "to": "Iaijutsu", "width": 0.23529411764705882}, {"from": "Yukikaze", "to": "Meditate", "width": 0.18181818181818182}, {"from": "Second Wind", "to": "Yukikaze", "width": 0.2}, {"from": "Kasha", "to": "Meditate", "width": 0.18181818181818182}, {"from": "Meditate", "to": "Meikyo Shisui", "width": 0.2727272727272727}, {"from": "Meditate", "to": "Tengentsu", "width": 0.2727272727272727}, {"color": "red", "from": "Gekko", "to": "Kasha", "weight": 1, "width": 0.3333333333333333}, {"color": "red", "from": "Kasha", "to": "Ikishoten/Zanshin", "weight": 1, "width": 0.5}, {"color": "red", "from": "Ikishoten/Zanshin", "to": "Yukikaze", "weight": 1, "width": 0.5}, {"color": "red", "from": "Yukikaze", "to": "Iaijutsu", "weight": 1, "width": 0.5}, {"color": "red", "from": "Tsubame-gaeshi", "to": "Meikyo Shisui", "weight": 1, "width": 1.0}, {"color": "red", "from": "Gekko", "to": "Ikishoten/Zanshin", "weight": 1, "width": 0.3333333333333333}, {"color": "red", "from": "Ikishoten/Zanshin", "to": "Iaijutsu", "weight": 1, "width": 0.5}, {"color": "red", "from": "Iaijutsu", "to": "Ogi Namikiri", "weight": 1, "width": 0.3333333333333333}, {"color": "red", "from": "Ogi Namikiri", "to": "Kasha", "weight": 1, "width": 0.5}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": true,
+        "filter": [
+            "physics"
+        ]
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+                  // if this network requires displaying the configure window,
+                  // put it in its div
+                  options.configure["container"] = document.getElementById("config");
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

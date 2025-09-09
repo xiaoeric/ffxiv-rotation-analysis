@@ -1,0 +1,170 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 600px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+             #config {
+                 float: left;
+                 width: 400px;
+                 height: 600px;
+             }
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+            <div id="config"></div>
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "pink", "id": "Biolysis", "label": "Biolysis", "shape": "dot", "title": "before (1.96)\n    - Broil IV: 0.5 (141)\n- Energy Drain: 0.13 (38)\n- Lucid Dreaming: 0.05 (14)\n    after (2.32)\n    - Broil IV: 0.36 (104)\n- Energy Drain: 0.14 (40)\n- Lucid Dreaming: 0.08 (22)", "value": 324}, {"color": "pink", "id": "Aetherflow", "label": "Aetherflow", "shape": "dot", "title": "before (1.4)\n    - Broil IV: 0.67 (104)\n- Biolysis: 0.08 (13)\n- Art of War II: 0.06 (10)\n    after (1.39)\n    - Broil IV: 0.67 (104)\n- Art of War II: 0.11 (17)\n- Biolysis: 0.06 (9)", "value": 155}, {"color": "pink", "id": "Chain/Baneful", "label": "Chain/Baneful", "shape": "dot", "title": "before (1.05)\n    - Broil IV: 0.71 (121)\n- Art of War II: 0.11 (19)\n- Biolysis: 0.08 (14)\n    after (1.02)\n    - Broil IV: 0.7 (119)\n- Art of War II: 0.12 (21)\n- Energy Drain: 0.1 (17)", "value": 174}, {"color": "#97c2fc", "id": "Art of War II", "label": "Art of War II", "shape": "dot", "title": "before (2.66)\n    - Energy Drain: 0.26 (49)\n- Chain/Baneful: 0.11 (21)\n- Aetherflow: 0.09 (17)\n    after (2.68)\n    - Energy Drain: 0.28 (53)\n- Chain/Baneful: 0.1 (19)\n- Seraph/Consolation: 0.06 (12)", "value": 366}, {"color": "pink", "id": "Energy Drain", "label": "Energy Drain", "shape": "dot", "title": "before (0.88)\n    - Broil IV: 0.75 (394)\n- Art of War II: 0.1 (53)\n- Biolysis: 0.08 (40)\n    after (0.91)\n    - Broil IV: 0.75 (395)\n- Art of War II: 0.09 (49)\n- Biolysis: 0.07 (38)", "value": 548}, {"color": "pink", "id": "Dissipation", "label": "Dissipation", "shape": "dot", "title": "before (1.26)\n    - Broil IV: 0.65 (33)\n- Biolysis: 0.16 (8)\n- Art of War II: 0.06 (3)\n    after (1.0)\n    - Broil IV: 0.76 (39)\n- Art of War II: 0.06 (3)\n- Energy Drain: 0.04 (2)", "value": 51}, {"color": "#97c2fc", "id": "Lucid Dreaming", "label": "Lucid Dreaming", "shape": "dot", "title": "before (1.5)\n    - Broil IV: 0.61 (86)\n- Biolysis: 0.15 (22)\n- Art of War II: 0.08 (11)\n    after (1.16)\n    - Broil IV: 0.71 (100)\n- Art of War II: 0.1 (14)\n- Biolysis: 0.1 (14)", "value": 142}, {"color": "#97c2fc", "id": "Expedient", "label": "Expedient", "shape": "dot", "title": "before (1.24)\n    - Broil IV: 0.63 (31)\n- Art of War II: 0.18 (9)\n- Biolysis: 0.06 (3)\n    after (1.13)\n    - Broil IV: 0.65 (32)\n- Biolysis: 0.12 (6)\n- Art of War II: 0.12 (6)", "value": 49}, {"color": "#97c2fc", "id": "Sacred Soil", "label": "Sacred Soil", "shape": "dot", "title": "before (1.34)\n    - Broil IV: 0.43 (13)\n- Biolysis: 0.37 (11)\n- Art of War II: 0.07 (2)\n    after (1.5)\n    - Broil IV: 0.57 (17)\n- Whispering Dawn: 0.1 (3)\n- Biolysis: 0.1 (3)", "value": 30}, {"color": "#97c2fc", "id": "Excogitation", "label": "Excogitation", "shape": "dot", "title": "before (1.55)\n    - Broil IV: 0.5 (12)\n- Recitation: 0.17 (4)\n- Art of War II: 0.12 (3)\n    after (0.98)\n    - Broil IV: 0.67 (16)\n- Art of War II: 0.21 (5)\n- Biolysis: 0.04 (1)", "value": 24}, {"color": "#97c2fc", "id": "Protraction", "label": "Protraction", "shape": "dot", "title": "before (1.28)\n    - Broil IV: 0.56 (24)\n- Art of War II: 0.21 (9)\n- Recitation: 0.09 (4)\n    after (1.56)\n    - Broil IV: 0.53 (23)\n- Art of War II: 0.14 (6)\n- Adloquium: 0.12 (5)", "value": 43}, {"color": "pink", "id": "Broil IV", "label": "Broil IV", "shape": "dot", "title": "before (2.54)\n    - Energy Drain: 0.28 (395)\n- Chain/Baneful: 0.08 (119)\n- Aetherflow: 0.07 (104)\n    after (2.54)\n    - Energy Drain: 0.28 (394)\n- Biolysis: 0.1 (141)\n- Chain/Baneful: 0.08 (121)", "value": 5189}, {"color": "#97c2fc", "id": "Ruin II", "label": "Ruin II", "shape": "dot", "title": "before (1.64)\n    - Broil IV: 0.51 (46)\n- Energy Drain: 0.2 (18)\n- Biolysis: 0.05 (5)\n    after (2.21)\n    - Broil IV: 0.33 (29)\n- Energy Drain: 0.15 (13)\n- Biolysis: 0.1 (9)", "value": 108}, {"color": "#97c2fc", "id": "Whispering Dawn", "label": "Whispering Dawn", "shape": "dot", "title": "before (1.07)\n    - Broil IV: 0.74 (69)\n- Biolysis: 0.08 (7)\n- Art of War II: 0.06 (6)\n    after (0.78)\n    - Broil IV: 0.81 (75)\n- Art of War II: 0.1 (9)\n- Biolysis: 0.03 (3)", "value": 93}, {"color": "#97c2fc", "id": "Lustrate", "label": "Lustrate", "shape": "dot", "title": "before (1.48)\n    - Broil IV: 0.38 (3)\n- Biolysis: 0.25 (2)\n- Aetherflow: 0.12 (1)\n    after (1.65)\n    - Broil IV: 0.38 (3)\n- Ruin II: 0.12 (1)\n- Art of War II: 0.12 (1)", "value": 10}, {"color": "#97c2fc", "id": "Fey Blessing", "label": "Fey Blessing", "shape": "dot", "title": "before (1.11)\n    - Broil IV: 0.71 (46)\n- Art of War II: 0.14 (9)\n- Biolysis: 0.08 (5)\n    after (0.99)\n    - Broil IV: 0.74 (48)\n- Art of War II: 0.14 (9)\n- Biolysis: 0.05 (3)", "value": 65}, {"color": "#97c2fc", "id": "Recitation", "label": "Recitation", "shape": "dot", "title": "before (1.18)\n    - Broil IV: 0.69 (46)\n- Biolysis: 0.1 (7)\n- Aetherflow: 0.04 (3)\n    after (1.2)\n    - Broil IV: 0.67 (45)\n- Biolysis: 0.09 (6)\n- Excogitation: 0.06 (4)", "value": 67}, {"color": "#97c2fc", "id": "Indomitability", "label": "Indomitability", "shape": "dot", "title": "before (1.15)\n    - Broil IV: 0.7 (39)\n- Art of War II: 0.11 (6)\n- Ruin II: 0.05 (3)\n    after (1.31)\n    - Broil IV: 0.7 (39)\n- Biolysis: 0.09 (5)\n- Ruin II: 0.04 (2)", "value": 56}, {"color": "#97c2fc", "id": "Aetherpact", "label": "Aetherpact", "shape": "dot", "title": "before (0.6)\n    - Broil IV: 0.82 (18)\n- Art of War II: 0.09 (2)\n- Adloquium: 0.09 (2)\n    after (0.77)\n    - Broil IV: 0.82 (18)\n- Art of War II: 0.05 (1)\n- Expedient: 0.05 (1)", "value": 22}, {"color": "#97c2fc", "id": "Concitation", "label": "Concitation", "shape": "dot", "title": "before (2.05)\n    - Emergency Tactics: 0.38 (10)\n- Aetherflow: 0.12 (3)\n- Art of War II: 0.08 (2)\n    after (2.13)\n    - Biolysis: 0.23 (6)\n- Aetherflow: 0.19 (5)\n- Broil IV: 0.12 (3)", "value": 57}, {"color": "#97c2fc", "id": "Fey Illumination", "label": "Fey Illumination", "shape": "dot", "title": "before (0.83)\n    - Broil IV: 0.75 (30)\n- Biolysis: 0.17 (7)\n- Recitation: 0.03 (1)\n    after (0.77)\n    - Broil IV: 0.82 (33)\n- Biolysis: 0.07 (3)\n- Aetherflow: 0.03 (1)", "value": 40}, {"color": "#97c2fc", "id": "Seraph/Consolation", "label": "Seraph/Consolation", "shape": "dot", "title": "before (0.98)\n    - Broil IV: 0.74 (82)\n- Art of War II: 0.11 (12)\n- Biolysis: 0.08 (9)\n    after (0.91)\n    - Broil IV: 0.77 (86)\n- Art of War II: 0.08 (9)\n- Biolysis: 0.08 (9)", "value": 113}, {"color": "#97c2fc", "id": "Surecast", "label": "Surecast", "shape": "dot", "title": "before (0.79)\n    - Broil IV: 0.71 (5)\n- Biolysis: 0.14 (1)\n- Lustrate: 0.14 (1)\n    after (0.79)\n    - Broil IV: 0.71 (5)\n- Biolysis: 0.14 (1)\n- Energy Drain: 0.14 (1)", "value": 7}, {"color": "#97c2fc", "id": "Swiftcast", "label": "Swiftcast", "shape": "dot", "title": "before (1.06)\n    - Broil IV: 0.73 (54)\n- Biolysis: 0.08 (6)\n- Energy Drain: 0.05 (4)\n    after (0.64)\n    - Broil IV: 0.82 (60)\n- Adloquium: 0.08 (6)\n- Resurrection: 0.05 (4)", "value": 74}, {"color": "#97c2fc", "id": "Resurrection", "label": "Resurrection", "shape": "dot", "title": "before (0.5)\n    - Swiftcast: 0.8 (4)\n- Sacred Soil: 0.2 (1)\n    after (1.61)\n    - Broil IV: 0.2 (1)\n- Adloquium: 0.2 (1)\n- Aetherflow: 0.2 (1)", "value": 6}, {"color": "#97c2fc", "id": "Seraphism", "label": "Seraphism", "shape": "dot", "title": "before (1.07)\n    - Broil IV: 0.71 (15)\n- Art of War II: 0.1 (2)\n- Lucid Dreaming: 0.05 (1)\n    after (0.7)\n    - Broil IV: 0.81 (17)\n- Art of War II: 0.1 (2)\n- Biolysis: 0.05 (1)", "value": 21}, {"color": "#97c2fc", "id": "Adloquium", "label": "Adloquium", "shape": "dot", "title": "before (2.15)\n    - Swiftcast: 0.24 (6)\n- Protraction: 0.2 (5)\n- Art of War II: 0.12 (3)\n    after (2.14)\n    - Deployment Tactics: 0.31 (8)\n- Art of War II: 0.12 (3)\n- Biolysis: 0.12 (3)", "value": 48}, {"color": "#97c2fc", "id": "Summon Eos", "label": "Summon Eos", "shape": "dot", "title": "before (0.0)\n    - Biolysis: 1.0 (1)\n    after (0.0)\n    - Dissipation: 1.0 (1)", "value": 2}, {"color": "#97c2fc", "id": "Deployment Tactics", "label": "Deployment Tactics", "shape": "dot", "title": "before (0.82)\n    - Adloquium: 0.67 (8)\n- Broil IV: 0.25 (3)\n- Biolysis: 0.08 (1)\n    after (1.35)\n    - Broil IV: 0.5 (6)\n- Biolysis: 0.17 (2)\n- Emergency Tactics: 0.17 (2)", "value": 12}, {"color": "#97c2fc", "id": "Emergency Tactics", "label": "Emergency Tactics", "shape": "dot", "title": "before (1.9)\n    - Broil IV: 0.29 (4)\n- Concitation: 0.21 (3)\n- Deployment Tactics: 0.14 (2)\n    after (0.99)\n    - Concitation: 0.71 (10)\n- Adloquium: 0.07 (1)\n- Fey Blessing: 0.07 (1)", "value": 14}]);
+                  edges = new vis.DataSet([{"from": "Art of War II", "to": "Energy Drain", "width": 0.2849462365591398}, {"from": "Art of War II", "to": "Expedient", "width": 0.1836734693877551}, {"from": "Biolysis", "to": "Sacred Soil", "width": 0.36666666666666664}, {"from": "Excogitation", "to": "Art of War II", "width": 0.20833333333333334}, {"from": "Art of War II", "to": "Protraction", "width": 0.20930232558139536}, {"color": "red", "from": "Broil IV", "to": "Biolysis", "weight": 1, "width": 0.4964788732394366}, {"from": "Lucid Dreaming", "to": "Broil IV", "width": 0.7142857142857143}, {"from": "Excogitation", "to": "Broil IV", "width": 0.6666666666666666}, {"color": "red", "from": "Broil IV", "to": "Chain/Baneful", "weight": 1, "width": 0.711764705882353}, {"color": "red", "from": "Broil IV", "to": "Aetherflow", "weight": 1, "width": 0.6709677419354839}, {"from": "Broil IV", "to": "Ruin II", "width": 0.5054945054945055}, {"color": "red", "from": "Energy Drain", "to": "Broil IV", "weight": 1, "width": 0.7509505703422054}, {"from": "Broil IV", "to": "Whispering Dawn", "width": 0.7419354838709677}, {"from": "Energy Drain", "to": "Ruin II", "width": 0.1978021978021978}, {"from": "Biolysis", "to": "Lustrate", "width": 0.25}, {"from": "Lustrate", "to": "Broil IV", "width": 0.375}, {"from": "Broil IV", "to": "Fey Blessing", "width": 0.7076923076923077}, {"from": "Broil IV", "to": "Recitation", "width": 0.6865671641791045}, {"from": "Indomitability", "to": "Broil IV", "width": 0.6964285714285714}, {"from": "Broil IV", "to": "Dissipation", "width": 0.6470588235294118}, {"from": "Broil IV", "to": "Sacred Soil", "width": 0.43333333333333335}, {"from": "Biolysis", "to": "Fey Illumination", "width": 0.175}, {"from": "Fey Illumination", "to": "Broil IV", "width": 0.825}, {"from": "Broil IV", "to": "Seraph/Consolation", "width": 0.7387387387387387}, {"from": "Broil IV", "to": "Surecast", "width": 0.7142857142857143}, {"from": "Swiftcast", "to": "Resurrection", "width": 0.8}, {"from": "Resurrection", "to": "Broil IV", "width": 0.2}, {"from": "Biolysis", "to": "Summon Eos", "width": 1.0}, {"from": "Summon Eos", "to": "Dissipation", "width": 1.0}, {"from": "Swiftcast", "to": "Adloquium", "width": 0.24}, {"from": "Adloquium", "to": "Deployment Tactics", "width": 0.3076923076923077}, {"from": "Deployment Tactics", "to": "Broil IV", "width": 0.5}, {"from": "Broil IV", "to": "Protraction", "width": 0.5581395348837209}, {"from": "Expedient", "to": "Broil IV", "width": 0.6530612244897959}, {"from": "Swiftcast", "to": "Broil IV", "width": 0.821917808219178}, {"from": "Broil IV", "to": "Seraphism", "width": 0.7142857142857143}, {"from": "Protraction", "to": "Adloquium", "width": 0.2}, {"from": "Broil IV", "to": "Emergency Tactics", "width": 0.2857142857142857}, {"from": "Emergency Tactics", "to": "Concitation", "width": 0.7142857142857143}, {"from": "Concitation", "to": "Aetherflow", "width": 0.19230769230769232}, {"from": "Broil IV", "to": "Aetherpact", "width": 0.8181818181818182}, {"from": "Concitation", "to": "Biolysis", "width": 0.23076923076923078}, {"from": "Resurrection", "to": "Adloquium", "width": 0.2}, {"from": "Sacred Soil", "to": "Resurrection", "width": 0.2}, {"from": "Resurrection", "to": "Aetherflow", "width": 0.2}, {"from": "Resurrection", "to": "Lucid Dreaming", "width": 0.2}, {"from": "Resurrection", "to": "Fey Illumination", "width": 0.2}, {"color": "red", "from": "Biolysis", "to": "Dissipation", "weight": 1, "width": 1.0}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": true,
+        "filter": [
+            "physics"
+        ]
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+                  // if this network requires displaying the configure window,
+                  // put it in its div
+                  options.configure["container"] = document.getElementById("config");
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

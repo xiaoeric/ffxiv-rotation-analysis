@@ -1,0 +1,170 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 600px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+             #config {
+                 float: left;
+                 width: 400px;
+                 height: 600px;
+             }
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+            <div id="config"></div>
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#97c2fc", "id": "Neutral/Sun", "label": "Neutral/Sun", "shape": "dot", "title": "before (1.36)\n    - Fall Malefic: 0.63 (52)\n- Helios Conjunction: 0.1 (8)\n- Combust III: 0.09 (7)\n    after (1.39)\n    - Fall Malefic: 0.59 (48)\n- Helios Conjunction: 0.2 (16)\n- Collective Unconscious: 0.04 (3)", "value": 87}, {"color": "#97c2fc", "id": "Aspected Benefic", "label": "Aspected Benefic", "shape": "dot", "title": "before (2.32)\n    - Fall Malefic: 0.15 (4)\n- Play III: 0.15 (4)\n- Play II: 0.15 (4)\n    after (2.34)\n    - Celestial Intersection: 0.3 (8)\n- Play II: 0.15 (4)\n- Combust III: 0.07 (2)", "value": 27}, {"color": "pink", "id": "Earthly Star", "label": "Earthly Star", "shape": "dot", "title": "before (1.25)\n    - Fall Malefic: 0.61 (125)\n- Combust III: 0.13 (27)\n- Gravity II: 0.12 (25)\n    after (1.28)\n    - Fall Malefic: 0.64 (132)\n- Gravity II: 0.13 (27)\n- Combust III: 0.07 (15)", "value": 208}, {"color": "pink", "id": "Lightspeed", "label": "Lightspeed", "shape": "dot", "title": "before (1.62)\n    - Fall Malefic: 0.55 (71)\n- Combust III: 0.23 (30)\n- Earthly Star: 0.04 (5)\n    after (1.15)\n    - Fall Malefic: 0.72 (94)\n- Gravity II: 0.14 (18)\n- Combust III: 0.05 (6)", "value": 130}, {"color": "#97c2fc", "id": "Gravity II", "label": "Gravity II", "shape": "dot", "title": "before (2.72)\n    - Earthly Star: 0.17 (27)\n- Lightspeed: 0.11 (18)\n- Play III: 0.1 (16)\n    after (2.73)\n    - Earthly Star: 0.16 (25)\n- Minor Arcana: 0.09 (15)\n- Fall Malefic: 0.09 (14)", "value": 406}, {"color": "pink", "id": "Div/Oracle", "label": "Div/Oracle", "shape": "dot", "title": "before (1.56)\n    - Fall Malefic: 0.5 (79)\n- Play I: 0.25 (39)\n- Gravity II: 0.08 (12)\n    after (1.75)\n    - Fall Malefic: 0.48 (75)\n- Play I: 0.22 (34)\n- Minor Arcana: 0.08 (12)", "value": 162}, {"color": "pink", "id": "Play I", "label": "Play I", "shape": "dot", "title": "before (1.7)\n    - Fall Malefic: 0.47 (75)\n- Div/Oracle: 0.22 (34)\n- Draw: 0.13 (21)\n    after (1.65)\n    - Fall Malefic: 0.42 (66)\n- Div/Oracle: 0.25 (39)\n- Minor Arcana: 0.12 (19)", "value": 158}, {"color": "pink", "id": "Minor Arcana", "label": "Minor Arcana", "shape": "dot", "title": "before (1.56)\n    - Fall Malefic: 0.55 (77)\n- Play I: 0.13 (19)\n- Gravity II: 0.11 (15)\n    after (1.68)\n    - Fall Malefic: 0.47 (66)\n- Draw: 0.28 (39)\n- Gravity II: 0.06 (8)", "value": 141}, {"color": "pink", "id": "Draw", "label": "Draw", "shape": "dot", "title": "before (1.65)\n    - Fall Malefic: 0.46 (68)\n- Minor Arcana: 0.26 (39)\n- Combust III: 0.07 (11)\n    after (1.71)\n    - Fall Malefic: 0.55 (82)\n- Play I: 0.14 (21)\n- Gravity II: 0.1 (15)", "value": 148}, {"color": "pink", "id": "Fall Malefic", "label": "Fall Malefic", "shape": "dot", "title": "before (2.89)\n    - Earthly Star: 0.1 (132)\n- Combust III: 0.09 (117)\n- Lightspeed: 0.07 (94)\n    after (2.88)\n    - Combust III: 0.11 (145)\n- Earthly Star: 0.1 (125)\n- Lucid Dreaming: 0.06 (81)", "value": 4047}, {"color": "pink", "id": "Combust III", "label": "Combust III", "shape": "dot", "title": "before (2.03)\n    - Fall Malefic: 0.52 (145)\n- Earthly Star: 0.05 (15)\n- Helios Conjunction: 0.05 (13)\n    after (2.18)\n    - Fall Malefic: 0.42 (117)\n- Lightspeed: 0.11 (30)\n- Earthly Star: 0.1 (27)", "value": 305}, {"color": "#97c2fc", "id": "Rescue", "label": "Rescue", "shape": "dot", "title": "before (0.69)\n    - Combust III: 0.5 (1)\n- Helios Conjunction: 0.5 (1)\n    after (0.69)\n    - Gravity II: 0.5 (1)\n- Lucid Dreaming: 0.5 (1)", "value": 2}, {"color": "#97c2fc", "id": "Play II", "label": "Play II", "shape": "dot", "title": "before (1.59)\n    - Fall Malefic: 0.54 (43)\n- Gravity II: 0.15 (12)\n- Combust III: 0.06 (5)\n    after (1.74)\n    - Fall Malefic: 0.47 (38)\n- Play III: 0.19 (15)\n- Gravity II: 0.07 (6)", "value": 81}, {"color": "#97c2fc", "id": "Play III", "label": "Play III", "shape": "dot", "title": "before (1.67)\n    - Fall Malefic: 0.5 (45)\n- Play II: 0.17 (15)\n- Gravity II: 0.12 (11)\n    after (1.49)\n    - Fall Malefic: 0.54 (49)\n- Gravity II: 0.18 (16)\n- Combust III: 0.08 (7)", "value": 90}, {"color": "#97c2fc", "id": "Lucid Dreaming", "label": "Lucid Dreaming", "shape": "dot", "title": "before (1.42)\n    - Fall Malefic: 0.68 (81)\n- Gravity II: 0.08 (10)\n- Combust III: 0.06 (7)\n    after (1.09)\n    - Fall Malefic: 0.73 (86)\n- Combust III: 0.09 (11)\n- Gravity II: 0.08 (9)", "value": 119}, {"color": "#97c2fc", "id": "M*crocosmos", "label": "M*crocosmos", "shape": "dot", "title": "before (2.17)\n    - Fall Malefic: 0.43 (22)\n- Combust III: 0.08 (4)\n- Gravity II: 0.06 (3)\n    after (2.62)\n    - Fall Malefic: 0.27 (14)\n- Combust III: 0.1 (5)\n- Neutral/Sun: 0.08 (4)", "value": 53}, {"color": "#97c2fc", "id": "Celestial Intersection", "label": "Celestial Intersection", "shape": "dot", "title": "before (1.79)\n    - Fall Malefic: 0.55 (68)\n- Essential Dignity: 0.1 (12)\n- Combust III: 0.07 (9)\n    after (1.36)\n    - Fall Malefic: 0.67 (83)\n- Combust III: 0.07 (9)\n- Essential Dignity: 0.04 (5)", "value": 129}, {"color": "#97c2fc", "id": "Collective Unconscious", "label": "Collective Unconscious", "shape": "dot", "title": "before (1.33)\n    - Fall Malefic: 0.7 (51)\n- Neutral/Sun: 0.04 (3)\n- Helios Conjunction: 0.04 (3)\n    after (1.16)\n    - Fall Malefic: 0.74 (53)\n- Combust III: 0.04 (3)\n- Gravity II: 0.03 (2)", "value": 73}, {"color": "#97c2fc", "id": "Celestial Opposition", "label": "Celestial Opposition", "shape": "dot", "title": "before (1.27)\n    - Fall Malefic: 0.69 (48)\n- Combust III: 0.06 (4)\n- Gravity II: 0.04 (3)\n    after (1.17)\n    - Fall Malefic: 0.71 (50)\n- Combust III: 0.07 (5)\n- Gravity II: 0.04 (3)", "value": 70}, {"color": "#97c2fc", "id": "Horoscope", "label": "Horoscope", "shape": "dot", "title": "before (1.48)\n    - Fall Malefic: 0.64 (64)\n- Combust III: 0.12 (12)\n- Earthly Star: 0.04 (4)\n    after (1.45)\n    - Fall Malefic: 0.62 (62)\n- Helios Conjunction: 0.16 (16)\n- Gravity II: 0.04 (4)", "value": 103}, {"color": "#97c2fc", "id": "Helios Conjunction", "label": "Helios Conjunction", "shape": "dot", "title": "before (2.44)\n    - Neutral/Sun: 0.21 (16)\n- Horoscope: 0.21 (16)\n- Fall Malefic: 0.13 (10)\n    after (2.63)\n    - Fall Malefic: 0.21 (16)\n- Combust III: 0.17 (13)\n- Neutral/Sun: 0.1 (8)", "value": 135}, {"color": "#97c2fc", "id": "Essential Dignity", "label": "Essential Dignity", "shape": "dot", "title": "before (1.38)\n    - Fall Malefic: 0.67 (81)\n- Gravity II: 0.1 (12)\n- Combust III: 0.07 (9)\n    after (1.52)\n    - Fall Malefic: 0.6 (73)\n- Gravity II: 0.1 (12)\n- Celestial Intersection: 0.1 (12)", "value": 125}, {"color": "#97c2fc", "id": "Exaltation", "label": "Exaltation", "shape": "dot", "title": "before (1.43)\n    - Fall Malefic: 0.55 (22)\n- Gravity II: 0.15 (6)\n- Celestial Intersection: 0.1 (4)\n    after (2.02)\n    - Fall Malefic: 0.47 (19)\n- Gravity II: 0.12 (5)\n- Celestial Intersection: 0.05 (2)", "value": 40}, {"color": "#97c2fc", "id": "Surecast", "label": "Surecast", "shape": "dot", "title": "before (0.87)\n    - Fall Malefic: 0.67 (4)\n- Draw: 0.17 (1)\n- Minor Arcana: 0.17 (1)\n    after (1.25)\n    - Fall Malefic: 0.5 (3)\n- Play I: 0.17 (1)\n- M*crocosmos: 0.17 (1)", "value": 6}, {"color": "#97c2fc", "id": "Swiftcast", "label": "Swiftcast", "shape": "dot", "title": "before (1.26)\n    - Fall Malefic: 0.7 (40)\n- Combust III: 0.11 (6)\n- Helios Conjunction: 0.04 (2)\n    after (1.02)\n    - Fall Malefic: 0.74 (42)\n- Helios Conjunction: 0.11 (6)\n- Ascend: 0.07 (4)", "value": 57}, {"color": "#97c2fc", "id": "Helios", "label": "Helios", "shape": "dot", "title": "before (1.83)\n    - Helios Conjunction: 0.33 (3)\n- Neutral/Sun: 0.11 (1)\n- Play III: 0.11 (1)\n    after (2.04)\n    - Helios Conjunction: 0.22 (2)\n- Combust III: 0.11 (1)\n- Fall Malefic: 0.11 (1)", "value": 16}, {"color": "#97c2fc", "id": "Ascend", "label": "Ascend", "shape": "dot", "title": "before (0.87)\n    - Swiftcast: 0.67 (4)\n- M*crocosmos: 0.17 (1)\n- Lightspeed: 0.17 (1)\n    after (1.57)\n    - Horoscope: 0.33 (2)\n- Essential Dignity: 0.17 (1)\n- Celestial Opposition: 0.17 (1)", "value": 7}, {"color": "#97c2fc", "id": "Esuna", "label": "Esuna", "shape": "dot", "title": "before (0.69)\n    - Fall Malefic: 0.5 (1)\n- Combust III: 0.5 (1)\n    after (0.69)\n    - Play III: 0.5 (1)\n- Fall Malefic: 0.5 (1)", "value": 2}, {"color": "#97c2fc", "id": "Benefic II", "label": "Benefic II", "shape": "dot", "title": "before (0.0)\n    - Aspected Benefic: 1.0 (1)\n    after (0.0)\n    - Celestial Opposition: 1.0 (1)", "value": 2}, {"color": "#97c2fc", "id": "Synastry", "label": "Synastry", "shape": "dot", "title": "before (0.0)\n    - Aspected Benefic: 1.0 (1)\n    after (0.0)\n    - Aspected Benefic: 1.0 (1)", "value": 1}]);
+                  edges = new vis.DataSet([{"color": "red", "from": "Div/Oracle", "to": "Play I", "weight": 1, "width": 0.21656050955414013}, {"color": "red", "from": "Minor Arcana", "to": "Draw", "weight": 1, "width": 0.2785714285714286}, {"color": "red", "from": "Earthly Star", "to": "Fall Malefic", "weight": 1, "width": 0.6407766990291263}, {"from": "Fall Malefic", "to": "Neutral/Sun", "width": 0.6341463414634146}, {"color": "red", "from": "Fall Malefic", "to": "Combust III", "weight": 1, "width": 0.5197132616487455}, {"from": "Combust III", "to": "Rescue", "width": 0.5}, {"from": "Rescue", "to": "Gravity II", "width": 0.5}, {"from": "Play II", "to": "Play III", "width": 0.18518518518518517}, {"from": "Play III", "to": "Gravity II", "width": 0.17777777777777778}, {"from": "Celestial Intersection", "to": "Fall Malefic", "width": 0.6693548387096774}, {"from": "Fall Malefic", "to": "Lucid Dreaming", "width": 0.680672268907563}, {"color": "red", "from": "Combust III", "to": "Lightspeed", "weight": 1, "width": 0.23076923076923078}, {"color": "red", "from": "Lightspeed", "to": "Fall Malefic", "weight": 1, "width": 0.7230769230769231}, {"color": "red", "from": "Fall Malefic", "to": "Div/Oracle", "weight": 1, "width": 0.5031847133757962}, {"color": "red", "from": "Fall Malefic", "to": "Play I", "weight": 1, "width": 0.47468354430379744}, {"color": "red", "from": "Draw", "to": "Fall Malefic", "weight": 1, "width": 0.5540540540540541}, {"from": "Fall Malefic", "to": "Play II", "width": 0.5443037974683544}, {"from": "Fall Malefic", "to": "Play III", "width": 0.5}, {"from": "Fall Malefic", "to": "Collective Unconscious", "width": 0.6986301369863014}, {"color": "red", "from": "Fall Malefic", "to": "Minor Arcana", "weight": 1, "width": 0.5460992907801419}, {"from": "Fall Malefic", "to": "Celestial Opposition", "width": 0.6857142857142857}, {"from": "Fall Malefic", "to": "Horoscope", "width": 0.64}, {"from": "Neutral/Sun", "to": "Helios Conjunction", "width": 0.1951219512195122}, {"from": "Fall Malefic", "to": "Essential Dignity", "width": 0.6694214876033058}, {"from": "Fall Malefic", "to": "Exaltation", "width": 0.55}, {"from": "Fall Malefic", "to": "M*crocosmos", "width": 0.43137254901960786}, {"from": "Aspected Benefic", "to": "Celestial Intersection", "width": 0.2962962962962963}, {"from": "Fall Malefic", "to": "Swiftcast", "width": 0.7017543859649122}, {"from": "Helios Conjunction", "to": "Fall Malefic", "width": 0.2077922077922078}, {"from": "Fall Malefic", "to": "Surecast", "width": 0.6666666666666666}, {"from": "Horoscope", "to": "Helios Conjunction", "width": 0.21052631578947367}, {"from": "Helios", "to": "Helios Conjunction", "width": 0.2222222222222222}, {"from": "Swiftcast", "to": "Ascend", "width": 0.6666666666666666}, {"from": "Fall Malefic", "to": "Esuna", "width": 0.5}, {"from": "Esuna", "to": "Play III", "width": 0.5}, {"from": "Ascend", "to": "Horoscope", "width": 0.3333333333333333}, {"from": "Aspected Benefic", "to": "Benefic II", "width": 1.0}, {"from": "Benefic II", "to": "Celestial Opposition", "width": 1.0}, {"from": "Combust III", "to": "Esuna", "width": 0.5}, {"from": "Aspected Benefic", "to": "Synastry", "width": 1.0}, {"from": "Helios Conjunction", "to": "Rescue", "width": 0.5}, {"from": "Rescue", "to": "Lucid Dreaming", "width": 0.5}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": true,
+        "filter": [
+            "physics"
+        ]
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+                  // if this network requires displaying the configure window,
+                  // put it in its div
+                  options.configure["container"] = document.getElementById("config");
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

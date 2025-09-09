@@ -1,0 +1,442 @@
+Sprint
+Meikyo Shisui
+Enpi
+Hissatsu: Gyoten
+Mangetsu
+Ikishoten
+Ogi Namikiri
+Ogi Namikiri
+Kaeshi: Namikiri
+Zanshin
+Oka
+Tendo Goken
+Tendo Goken
+Oka
+Hissatsu: Guren
+Fuko
+Mangetsu
+Gyofu
+Hissatsu: Yaten
+Hissatsu: Gyoten
+Tendo Kaeshi Goken
+Fuko
+Arm's Length
+Tenka Goken
+Tenka Goken
+Kaeshi: Goken
+Meikyo Shisui
+Shoha
+Oka
+Mangetsu
+Hissatsu: Kyuten
+Tendo Goken
+Tendo Goken
+Tendo Kaeshi Goken
+Oka
+Tengentsu
+Fuko
+Hissatsu: Kyuten
+Mangetsu
+Tenka Goken
+Tenka Goken
+Kaeshi: Goken
+Gyofu
+Yukikaze
+Hissatsu: Yaten
+Enpi
+Gyofu
+Hissatsu: Shinten
+Yukikaze
+Hissatsu: Senei
+Gyofu
+Shifu
+Kasha
+Meikyo Shisui
+Gekko
+Tendo Setsugekka
+Tendo Setsugekka
+Tendo Kaeshi Setsugekka
+Shoha
+Kasha
+Hissatsu: Shinten
+Gekko
+Hissatsu: Shinten
+Gyofu
+Yukikaze
+Midare Setsugekka
+Midare Setsugekka
+Gyofu
+Yukikaze
+Medicated
+Meikyo Shisui
+Gekko
+Hissatsu: Shinten
+Kasha
+Hissatsu: Shinten
+Kaeshi: Setsugekka
+Ikishoten
+Ogi Namikiri
+Ogi Namikiri
+Zanshin
+Kaeshi: Namikiri
+Tendo Setsugekka
+Tendo Setsugekka
+Gekko
+Shoha
+Higanbana
+Higanbana
+Tendo Kaeshi Setsugekka
+Gyofu
+Hissatsu: Senei
+Yukikaze
+Gyofu
+Shifu
+Tengentsu
+Kasha
+Gyofu
+Hissatsu: Shinten
+Jinpu
+Hissatsu: Shinten
+Gekko
+Midare Setsugekka
+Midare Setsugekka
+Midare Setsugekka
+Kaeshi: Setsugekka
+Second Wind
+Gyofu
+Hissatsu: Shinten
+Yukikaze
+Gyofu
+Shifu
+Tengentsu
+Kasha
+Hissatsu: Shinten
+Feint
+Gyofu
+Jinpu
+Hissatsu: Shinten
+Gekko
+Midare Setsugekka
+Midare Setsugekka
+Kaeshi: Setsugekka
+Shoha
+Gyofu
+Yukikaze
+Gyofu
+Hissatsu: Shinten
+Shifu
+Kasha
+Gyofu
+Jinpu
+Gekko
+Hissatsu: Senei
+Midare Setsugekka
+Midare Setsugekka
+Kaeshi: Setsugekka
+Hissatsu: Shinten
+Gyofu
+Yukikaze
+Meikyo Shisui
+Gekko
+Tengentsu
+Kasha
+Tendo Setsugekka
+Tendo Setsugekka
+Sprint
+Tendo Kaeshi Setsugekka
+Fuko
+Mangetsu
+Fuko
+Arm's Length
+Oka
+Meikyo Shisui
+Ikishoten
+Ogi Namikiri
+Ogi Namikiri
+Zanshin
+Kaeshi: Namikiri
+Shoha
+Tendo Goken
+Tendo Goken
+Tendo Kaeshi Goken
+Tengentsu
+Oka
+Hissatsu: Kyuten
+Mangetsu
+Hissatsu: Guren
+Fuko
+Tenka Goken
+Gyofu
+Yukikaze
+Meikyo Shisui
+Tendo Setsugekka
+Tendo Setsugekka
+Tendo Kaeshi Setsugekka
+True North
+Gekko
+Hissatsu: Shinten
+Kasha
+Yukikaze
+Hissatsu: Shinten
+Midare Setsugekka
+Midare Setsugekka
+Kaeshi: Setsugekka
+Shoha
+Gyofu
+Yukikaze
+Fuko
+Mangetsu
+Hissatsu: Kyuten
+Tenka Goken
+Tenka Goken
+Kaeshi: Goken
+Hissatsu: Kyuten
+Fuko
+Hissatsu: Kyuten
+Oka
+Hissatsu: Kyuten
+Fuko
+Mangetsu
+Gyofu
+Leg Sweep
+Yukikaze
+Midare Setsugekka
+Midare Setsugekka
+Midare Setsugekka
+Sprint
+Hissatsu: Gyoten
+Gyofu
+Hissatsu: Shinten
+Yukikaze
+Gyofu
+Feint
+Tengentsu
+Shifu
+Hissatsu: Shinten
+Kasha
+Gyofu
+Jinpu
+Gekko
+Midare Setsugekka
+Midare Setsugekka
+Shoha
+Kaeshi: Setsugekka
+Meikyo Shisui
+Gekko
+Ikishoten
+Hissatsu: Senei
+Ogi Namikiri
+Ogi Namikiri
+Zanshin
+Kaeshi: Namikiri
+Kasha
+Yukikaze
+Tendo Setsugekka
+Tendo Setsugekka
+Tendo Kaeshi Setsugekka
+Gyofu
+Yukikaze
+Higanbana
+Higanbana
+Gyofu
+Shoha
+Yukikaze
+Hissatsu: Shinten
+Gyofu
+Jinpu
+Gekko
+Gyofu
+Hissatsu: Shinten
+Shifu
+Tengentsu
+Kasha
+Midare Setsugekka
+Midare Setsugekka
+Kaeshi: Setsugekka
+Gyofu
+Hissatsu: Shinten
+Yukikaze
+Gyofu
+Shifu
+True North
+Kasha
+Gyofu
+Tengentsu
+Jinpu
+Hissatsu: Shinten
+Gekko
+Meikyo Shisui
+Tendo Setsugekka
+Tendo Setsugekka
+Hissatsu: Senei
+Tendo Kaeshi Setsugekka
+Hissatsu: Shinten
+Gekko
+Kasha
+Hissatsu: Shinten
+Yukikaze
+Midare Setsugekka
+Midare Setsugekka
+Kaeshi: Setsugekka
+Shoha
+Sprint
+Tengentsu
+Fuko
+Mangetsu
+Hissatsu: Gyoten
+Fuko
+Mangetsu
+Medicated
+Meikyo Shisui
+Oka
+Hissatsu: Kyuten
+Tendo Goken
+Tendo Goken
+Tendo Kaeshi Goken
+Hissatsu: Kyuten
+Oka
+Hissatsu: Kyuten
+Mangetsu
+Ikishoten
+Ogi Namikiri
+Ogi Namikiri
+Kaeshi: Namikiri
+Tengentsu
+Hissatsu: Gyoten
+Zanshin
+Enpi
+Sprint
+Tenka Goken
+Tenka Goken
+Kaeshi: Goken
+Shoha
+Meikyo Shisui
+Oka
+Hissatsu: Guren
+Mangetsu
+Tendo Goken
+Tendo Goken
+Tendo Kaeshi Goken
+Oka
+Hissatsu: Kyuten
+Fuko
+Mangetsu
+Enpi
+Hissatsu: Gyoten
+Gyofu
+Hissatsu: Shinten
+Yukikaze
+Meikyo Shisui
+Tendo Setsugekka
+Tendo Setsugekka
+Tendo Kaeshi Setsugekka
+Tengentsu
+Feint
+Gekko
+Higanbana
+Higanbana
+Kasha
+Shoha
+Hissatsu: Shinten
+True North
+Gekko
+Hissatsu: Shinten
+Gyofu
+Yukikaze
+Midare Setsugekka
+Midare Setsugekka
+Second Wind
+Kaeshi: Setsugekka
+Bloodbath
+Gyofu
+Hissatsu: Shinten
+Yukikaze
+Gyofu
+Jinpu
+Hissatsu: Shinten
+Gekko
+Gyofu
+Shifu
+Kasha
+Hissatsu: Senei
+Midare Setsugekka
+Midare Setsugekka
+Kaeshi: Setsugekka
+Gyofu
+Jinpu
+Gekko
+Meikyo Shisui
+Kasha
+Yukikaze
+Tendo Setsugekka
+Tendo Setsugekka
+Ikishoten
+Ogi Namikiri
+Ogi Namikiri
+Zanshin
+Kaeshi: Namikiri
+Shoha
+Tendo Kaeshi Setsugekka
+Gekko
+True North
+Gyofu
+Hissatsu: Shinten
+Yukikaze
+Hissatsu: Shinten
+Gyofu
+Hissatsu: Shinten
+Shifu
+Tengentsu
+Kasha
+Midare Setsugekka
+Midare Setsugekka
+Kaeshi: Setsugekka
+Hissatsu: Shinten
+Gyofu
+Yukikaze
+Gyofu
+Jinpu
+Gekko
+Hissatsu: Shinten
+Gyofu
+Hissatsu: Shinten
+Yukikaze
+Gyofu
+Shifu
+Kasha
+Hissatsu: Senei
+Gyofu
+Midare Setsugekka
+Midare Setsugekka
+Kaeshi: Setsugekka
+Yukikaze
+Meikyo Shisui
+Gekko
+Kasha
+Tengentsu
+Feint
+Tendo Setsugekka
+Tendo Setsugekka
+Tendo Kaeshi Setsugekka
+Shoha
+Gekko
+Gyofu
+Hissatsu: Shinten
+Yukikaze
+Hissatsu: Shinten
+Gyofu
+Shifu
+Kasha
+Midare Setsugekka
+Midare Setsugekka
+Kaeshi: Setsugekka
+Hissatsu: Shinten
+Gyofu
+Hissatsu: Shinten
+Yukikaze
+Gyofu
+Arm's Length
+Jinpu
+Gekko
+Gyofu
+Hissatsu: Shinten

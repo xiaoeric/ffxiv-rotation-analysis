@@ -1,0 +1,170 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 600px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+             #config {
+                 float: left;
+                 width: 400px;
+                 height: 600px;
+             }
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+            <div id="config"></div>
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#97c2fc", "id": "Dia", "label": "Dia", "shape": "dot", "title": "before (1.68)\n    - Glare III: 0.57 (181)\n- Afflatus Rapture: 0.09 (30)\n- Lucid Dreaming: 0.06 (19)\n    after (2.13)\n    - Glare III: 0.38 (122)\n- Assize: 0.14 (44)\n- Afflatus Rapture: 0.12 (40)", "value": 412}, {"color": "#97c2fc", "id": "Presence/Glare IV", "label": "Presence/Glare IV", "shape": "dot", "title": "before (1.61)\n    - Glare III: 0.47 (103)\n- Assize: 0.18 (40)\n- Afflatus Misery: 0.1 (22)\n    after (1.89)\n    - Glare III: 0.45 (100)\n- Assize: 0.14 (31)\n- Afflatus Misery: 0.08 (17)", "value": 351}, {"color": "#97c2fc", "id": "Assize", "label": "Assize", "shape": "dot", "title": "before (1.51)\n    - Glare III: 0.43 (99)\n- Dia: 0.19 (44)\n- Presence/Glare IV: 0.13 (31)\n    after (1.57)\n    - Glare III: 0.52 (121)\n- Presence/Glare IV: 0.17 (40)\n- Afflatus Rapture: 0.07 (16)", "value": 232}, {"color": "#97c2fc", "id": "Swiftcast", "label": "Swiftcast", "shape": "dot", "title": "before (1.86)\n    - Glare III: 0.47 (40)\n- Presence/Glare IV: 0.09 (8)\n- Afflatus Misery: 0.08 (7)\n    after (0.99)\n    - Glare III: 0.65 (55)\n- Holy III: 0.24 (20)\n- Raise: 0.07 (6)", "value": 86}, {"color": "#97c2fc", "id": "Holy III", "label": "Holy III", "shape": "dot", "title": "before (2.23)\n    - Swiftcast: 0.32 (20)\n- Assize: 0.16 (10)\n- Presence/Glare IV: 0.08 (5)\n    after (2.47)\n    - Glare III: 0.24 (15)\n- Assize: 0.11 (7)\n- Presence/Glare IV: 0.11 (7)", "value": 264}, {"color": "#97c2fc", "id": "Lucid Dreaming", "label": "Lucid Dreaming", "shape": "dot", "title": "before (1.37)\n    - Glare III: 0.61 (87)\n- Afflatus Rapture: 0.11 (16)\n- Dia: 0.11 (15)\n    after (1.28)\n    - Glare III: 0.67 (95)\n- Dia: 0.13 (19)\n- Afflatus Rapture: 0.06 (8)", "value": 142}, {"color": "#97c2fc", "id": "Glare III", "label": "Glare III", "shape": "dot", "title": "before (2.66)\n    - Afflatus Rapture: 0.14 (157)\n- Dia: 0.11 (122)\n- Assize: 0.11 (121)\n    after (2.6)\n    - Dia: 0.17 (181)\n- Afflatus Rapture: 0.15 (164)\n- Presence/Glare IV: 0.09 (103)", "value": 4645}, {"color": "#97c2fc", "id": "Regen", "label": "Regen", "shape": "dot", "title": "before (1.93)\n    - Glare III: 0.35 (6)\n- Afflatus Rapture: 0.18 (3)\n- Aquaveil: 0.12 (2)\n    after (1.74)\n    - Dia: 0.35 (6)\n- Tetragrammaton: 0.18 (3)\n- Afflatus Rapture: 0.18 (3)", "value": 21}, {"color": "#97c2fc", "id": "Afflatus Solace", "label": "Afflatus Solace", "shape": "dot", "title": "before (1.84)\n    - Glare III: 0.39 (9)\n- Holy III: 0.22 (5)\n- Afflatus Rapture: 0.09 (2)\n    after (2.05)\n    - Glare III: 0.32 (7)\n- Holy III: 0.14 (3)\n- Afflatus Rapture: 0.14 (3)", "value": 24}, {"color": "#97c2fc", "id": "Afflatus Rapture", "label": "Afflatus Rapture", "shape": "dot", "title": "before (1.81)\n    - Glare III: 0.5 (164)\n- Dia: 0.12 (40)\n- Plenary Indulgence: 0.11 (36)\n    after (2.1)\n    - Glare III: 0.48 (157)\n- Dia: 0.09 (30)\n- Assize: 0.08 (25)", "value": 382}, {"color": "#97c2fc", "id": "Afflatus Misery", "label": "Afflatus Misery", "shape": "dot", "title": "before (1.87)\n    - Glare III: 0.43 (58)\n- Afflatus Rapture: 0.14 (19)\n- Presence/Glare IV: 0.13 (17)\n    after (2.12)\n    - Glare III: 0.34 (46)\n- Presence/Glare IV: 0.16 (22)\n- Assize: 0.14 (19)", "value": 136}, {"color": "#97c2fc", "id": "Asylum", "label": "Asylum", "shape": "dot", "title": "before (1.45)\n    - Glare III: 0.55 (42)\n- Dia: 0.16 (12)\n- Afflatus Rapture: 0.12 (9)\n    after (0.87)\n    - Glare III: 0.78 (60)\n- Afflatus Rapture: 0.09 (7)\n- Dia: 0.04 (3)", "value": 77}, {"color": "#97c2fc", "id": "Tetragrammaton", "label": "Tetragrammaton", "shape": "dot", "title": "before (1.53)\n    - Glare III: 0.57 (46)\n- Dia: 0.12 (10)\n- Afflatus Rapture: 0.06 (5)\n    after (1.43)\n    - Glare III: 0.63 (50)\n- Afflatus Rapture: 0.09 (7)\n- Holy III: 0.05 (4)", "value": 82}, {"color": "#97c2fc", "id": "Rescue", "label": "Rescue", "shape": "dot", "title": "before (0.0)\n    - Dia: 1.0 (1)\n    after (0.0)\n    - Dia: 1.0 (1)", "value": 1}, {"color": "#97c2fc", "id": "Divine Benison", "label": "Divine Benison", "shape": "dot", "title": "before (1.36)\n    - Glare III: 0.61 (59)\n- Dia: 0.14 (13)\n- Afflatus Rapture: 0.1 (10)\n    after (1.14)\n    - Glare III: 0.69 (66)\n- Dia: 0.09 (9)\n- Afflatus Rapture: 0.07 (7)", "value": 98}, {"color": "#97c2fc", "id": "Temp/Div Car", "label": "Temp/Div Car", "shape": "dot", "title": "before (1.13)\n    - Glare III: 0.69 (71)\n- Presence/Glare IV: 0.11 (11)\n- Dia: 0.08 (8)\n    after (1.06)\n    - Glare III: 0.74 (76)\n- Presence/Glare IV: 0.11 (11)\n- Afflatus Rapture: 0.06 (6)", "value": 107}, {"color": "#97c2fc", "id": "Aquaveil", "label": "Aquaveil", "shape": "dot", "title": "before (1.25)\n    - Glare III: 0.55 (17)\n- Divine Benison: 0.19 (6)\n- Afflatus Rapture: 0.13 (4)\n    after (0.99)\n    - Glare III: 0.71 (22)\n- Dia: 0.13 (4)\n- Regen: 0.06 (2)", "value": 31}, {"color": "#97c2fc", "id": "Thin Air", "label": "Thin Air", "shape": "dot", "title": "before (1.34)\n    - Glare III: 0.7 (42)\n- Afflatus Rapture: 0.07 (4)\n- Dia: 0.05 (3)\n    after (1.27)\n    - Glare III: 0.67 (40)\n- Medica III: 0.1 (6)\n- Dia: 0.08 (5)", "value": 60}, {"color": "#97c2fc", "id": "Liturgy of the Bell", "label": "Liturgy of the Bell", "shape": "dot", "title": "before (1.04)\n    - Glare III: 0.7 (21)\n- Dia: 0.13 (4)\n- Asylum: 0.03 (1)\n    after (0.52)\n    - Glare III: 0.87 (26)\n- Afflatus Rapture: 0.07 (2)\n- Presence/Glare IV: 0.03 (1)", "value": 30}, {"color": "#97c2fc", "id": "Plenary Indulgence", "label": "Plenary Indulgence", "shape": "dot", "title": "before (1.5)\n    - Glare III: 0.56 (29)\n- Dia: 0.15 (8)\n- Afflatus Rapture: 0.1 (5)\n    after (0.84)\n    - Afflatus Rapture: 0.69 (36)\n- Glare III: 0.25 (13)\n- Presence/Glare IV: 0.02 (1)", "value": 52}, {"color": "#97c2fc", "id": "Medica III", "label": "Medica III", "shape": "dot", "title": "before (1.97)\n    - Thin Air: 0.26 (6)\n- Afflatus Rapture: 0.26 (6)\n- Cure III: 0.13 (3)\n    after (2.37)\n    - Dia: 0.17 (4)\n- Afflatus Rapture: 0.17 (4)\n- Cure III: 0.13 (3)", "value": 47}, {"color": "#97c2fc", "id": "Surecast", "label": "Surecast", "shape": "dot", "title": "before (1.32)\n    - Glare III: 0.38 (3)\n- Presence/Glare IV: 0.25 (2)\n- Dia: 0.25 (2)\n    after (0.37)\n    - Glare III: 0.88 (7)\n- Assize: 0.12 (1)", "value": 8}, {"color": "#97c2fc", "id": "Benediction", "label": "Benediction", "shape": "dot", "title": "before (0.5)\n    - Glare III: 0.87 (13)\n- Holy III: 0.07 (1)\n- Assize: 0.07 (1)\n    after (0.97)\n    - Glare III: 0.73 (11)\n- Holy III: 0.07 (1)\n- Afflatus Solace: 0.07 (1)", "value": 15}, {"color": "#97c2fc", "id": "Raise", "label": "Raise", "shape": "dot", "title": "before (0.4)\n    - Swiftcast: 0.86 (6)\n- Thin Air: 0.14 (1)\n    after (1.15)\n    - Dia: 0.57 (4)\n- Assize: 0.14 (1)\n- Glare III: 0.14 (1)", "value": 7}, {"color": "#97c2fc", "id": "Cure III", "label": "Cure III", "shape": "dot", "title": "before (1.01)\n    - Medica III: 0.5 (3)\n- Afflatus Rapture: 0.33 (2)\n- Afflatus Misery: 0.17 (1)\n    after (1.01)\n    - Medica III: 0.5 (3)\n- Thin Air: 0.33 (2)\n- Dia: 0.17 (1)", "value": 11}]);
+                  edges = new vis.DataSet([{"color": "red", "from": "Assize", "to": "Presence/Glare IV", "weight": 1, "width": 0.17316017316017315}, {"from": "Swiftcast", "to": "Holy III", "width": 0.23529411764705882}, {"from": "Holy III", "to": "Glare III", "width": 0.24193548387096775}, {"from": "Glare III", "to": "Regen", "width": 0.35294117647058826}, {"from": "Regen", "to": "Dia", "width": 0.35294117647058826}, {"from": "Holy III", "to": "Afflatus Solace", "width": 0.21739130434782608}, {"color": "red", "from": "Dia", "to": "Glare III", "weight": 1, "width": 0.38006230529595014}, {"from": "Glare III", "to": "Assize", "width": 0.4267241379310345}, {"from": "Glare III", "to": "Afflatus Misery", "width": 0.42962962962962964}, {"from": "Asylum", "to": "Glare III", "width": 0.7792207792207793}, {"from": "Glare III", "to": "Afflatus Rapture", "width": 0.5015290519877675}, {"from": "Swiftcast", "to": "Glare III", "width": 0.6470588235294118}, {"from": "Lucid Dreaming", "to": "Glare III", "width": 0.6690140845070423}, {"from": "Afflatus Rapture", "to": "Regen", "width": 0.17647058823529413}, {"from": "Dia", "to": "Assize", "width": 0.1896551724137931}, {"from": "Dia", "to": "Rescue", "width": 1.0}, {"from": "Glare III", "to": "Tetragrammaton", "width": 0.575}, {"from": "Glare III", "to": "Afflatus Solace", "width": 0.391304347826087}, {"color": "red", "from": "Glare III", "to": "Presence/Glare IV", "weight": 1, "width": 0.4660633484162896}, {"from": "Glare III", "to": "Temp/Div Car", "width": 0.6893203883495146}, {"from": "Glare III", "to": "Aquaveil", "width": 0.5483870967741935}, {"from": "Glare III", "to": "Divine Benison", "width": 0.6145833333333334}, {"from": "Divine Benison", "to": "Aquaveil", "width": 0.1935483870967742}, {"from": "Glare III", "to": "Thin Air", "width": 0.7}, {"from": "Glare III", "to": "Liturgy of the Bell", "width": 0.7}, {"from": "Plenary Indulgence", "to": "Afflatus Rapture", "width": 0.6923076923076923}, {"from": "Glare III", "to": "Plenary Indulgence", "width": 0.5576923076923077}, {"from": "Glare III", "to": "Surecast", "width": 0.375}, {"from": "Presence/Glare IV", "to": "Surecast", "width": 0.25}, {"from": "Swiftcast", "to": "Raise", "width": 0.8571428571428571}, {"from": "Glare III", "to": "Benediction", "width": 0.8666666666666667}, {"from": "Raise", "to": "Dia", "width": 0.5714285714285714}, {"from": "Thin Air", "to": "Medica III", "width": 0.2608695652173913}, {"from": "Dia", "to": "Surecast", "width": 0.25}, {"from": "Afflatus Rapture", "to": "Medica III", "width": 0.2608695652173913}, {"from": "Medica III", "to": "Dia", "width": 0.17391304347826086}, {"from": "Regen", "to": "Tetragrammaton", "width": 0.17647058823529413}, {"from": "Medica III", "to": "Cure III", "width": 0.5}, {"from": "Afflatus Rapture", "to": "Cure III", "width": 0.3333333333333333}, {"from": "Cure III", "to": "Thin Air", "width": 0.3333333333333333}, {"color": "red", "from": "Presence/Glare IV", "to": "Dia", "weight": 1, "width": 0.3333333333333333}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": true,
+        "filter": [
+            "physics"
+        ]
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+                  // if this network requires displaying the configure window,
+                  // put it in its div
+                  options.configure["container"] = document.getElementById("config");
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

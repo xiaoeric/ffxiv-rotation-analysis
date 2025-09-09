@@ -1,0 +1,426 @@
+Aetherial Shift
+Dia
+Dia
+Dia
+Presence of Mind
+Dia
+Dia
+Assize
+Swiftcast
+Holy III
+Asylum
+Holy III
+Holy III
+Glare IV
+Medicated
+Glare IV
+Glare IV
+Holy III
+Holy III
+Holy III
+Holy III
+Holy III
+Holy III
+Glare III
+Glare III
+Afflatus Rapture
+Sprint
+Dia
+Dia
+Dia
+Lucid Dreaming
+Dia
+Dia
+Assize
+Swiftcast
+Holy III
+Holy III
+Holy III
+Holy III
+Holy III
+Holy III
+Holy III
+Holy III
+Holy III
+Holy III
+Holy III
+Holy III
+Holy III
+Holy III
+Holy III
+Glare III
+Glare III
+Afflatus Rapture
+Aetherial Shift
+Afflatus Rapture
+Glare III
+Glare III
+Dia
+Assize
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Asylum
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Lucid Dreaming
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Presence of Mind
+Glare III
+Glare III
+Glare III
+Glare III
+Dia
+Glare III
+Glare III
+Glare III
+Glare III
+Afflatus Misery
+Assize
+Glare IV
+Glare IV
+Glare IV
+Afflatus Rapture
+Afflatus Rapture
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Dia
+Plenary Indulgence
+Afflatus Rapture
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Lucid Dreaming
+Glare III
+Glare III
+Glare III
+Glare III
+Sprint
+Aetherial Shift
+Dia
+Dia
+Asylum
+Afflatus Rapture
+Holy III
+Holy III
+Assize
+Holy III
+Holy III
+Holy III
+Holy III
+Holy III
+Holy III
+Holy III
+Holy III
+Afflatus Misery
+Holy III
+Holy III
+Holy III
+Holy III
+Holy III
+Holy III
+Holy III
+Holy III
+Dia
+Lucid Dreaming
+Afflatus Rapture
+Sprint
+Afflatus Rapture
+Aetherial Shift
+Dia
+Dia
+Dia
+Dia
+Assize
+Presence of Mind
+Holy III
+Holy III
+Glare IV
+Glare IV
+Glare IV
+Divine Benison
+Afflatus Rapture
+Afflatus Misery
+Afflatus Rapture
+Glare III
+Glare III
+Dia
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Tetragrammaton
+Glare III
+Glare III
+Assize
+Lucid Dreaming
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Dia
+Afflatus Rapture
+Glare III
+Glare III
+Glare III
+Glare III
+Divine Benison
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Afflatus Rapture
+Glare III
+Glare III
+Glare III
+Glare III
+Dia
+Assize
+Glare III
+Glare III
+Glare III
+Glare III
+Swiftcast
+Glare III
+Regen
+Divine Benison
+Tetragrammaton
+Dia
+Medicated
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Presence of Mind
+Glare III
+Glare III
+Afflatus Misery
+Assize
+Glare IV
+Glare IV
+Glare IV
+Afflatus Rapture
+Afflatus Rapture
+Aetherial Shift
+Afflatus Rapture
+Sprint
+Regen
+Lucid Dreaming
+Divine Benison
+Dia
+Aquaveil
+Dia
+Dia
+Dia
+Dia
+Dia
+Asylum
+Holy III
+Holy III
+Holy III
+Holy III
+Assize
+Afflatus Misery
+Holy III
+Holy III
+Holy III
+Holy III
+Holy III
+Holy III
+Holy III
+Holy III
+Holy III
+Holy III
+Holy III
+Glare III
+Glare III
+Dia
+Afflatus Rapture
+Sprint
+Dia
+Dia
+Aetherial Shift
+Dia
+Dia
+Dia
+Assize
+Swiftcast
+Holy III
+Holy III
+Holy III
+Plenary Indulgence
+Afflatus Rapture
+Holy III
+Holy III
+Holy III
+Holy III
+Holy III
+Holy III
+Holy III
+Holy III
+Holy III
+Tetragrammaton
+Holy III
+Holy III
+Holy III
+Holy III
+Holy III
+Holy III
+Benediction
+Holy III
+Holy III
+Glare III
+Glare III
+Dia
+Afflatus Rapture
+Sprint
+Glare III
+Glare III
+Presence of Mind
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Assize
+Glare IV
+Afflatus Misery
+Glare IV
+Glare IV
+Dia
+Lucid Dreaming
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Asylum
+Glare III
+Glare III
+Afflatus Rapture
+Glare III
+Glare III
+Afflatus Rapture
+Glare III
+Glare III
+Glare III
+Glare III
+Dia
+Swiftcast
+Glare III
+Glare III
+Glare III
+Assize
+Glare III
+Glare III
+Glare III
+Glare III
+Afflatus Rapture
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Dia
+Lucid Dreaming
+Glare III
+Glare III
+Sprint
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Assize
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Glare III
+Dia
+Glare III
+Glare III
+Glare III
+Glare III
+Temperance
+Glare III
+Glare III
+Liturgy of the Bell
+Glare III
+Glare III
+Glare III
+Glare III
+Afflatus Rapture
+Presence of Mind
+Medicated
+Glare IV
+Glare IV
+Afflatus Misery
+Glare IV
+Assize

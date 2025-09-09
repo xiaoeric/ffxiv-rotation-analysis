@@ -1,0 +1,170 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 600px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+             #config {
+                 float: left;
+                 width: 400px;
+                 height: 600px;
+             }
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+            <div id="config"></div>
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#97c2fc", "id": "Unleash", "label": "Unleash", "shape": "dot", "title": "before (2.53)\n    - Stalwart Soul: 0.22 (22)\n- Flood of Shadow: 0.16 (16)\n- Unmend: 0.1 (10)\n    after (2.39)\n    - Stalwart Soul: 0.29 (30)\n- Flood of Shadow: 0.17 (17)\n- The Blackest Night: 0.1 (10)", "value": 103}, {"color": "#97c2fc", "id": "Flood of Shadow", "label": "Flood of Shadow", "shape": "dot", "title": "before (1.51)\n    - Quietus: 0.36 (23)\n- Unleash: 0.27 (17)\n- Stalwart Soul: 0.25 (16)\n    after (2.04)\n    - Unleash: 0.25 (16)\n- Quietus: 0.22 (14)\n- Stalwart Soul: 0.19 (12)", "value": 67}, {"color": "pink", "id": "Unmend", "label": "Unmend", "shape": "dot", "title": "before (2.66)\n    - Stalwart Soul: 0.17 (11)\n- Souleater: 0.12 (8)\n- Provoke: 0.11 (7)\n    after (2.57)\n    - Unleash: 0.14 (10)\n- Hard Slash: 0.13 (9)\n- Stalwart Soul: 0.12 (8)", "value": 90}, {"color": "#97c2fc", "id": "Rampart", "label": "Rampart", "shape": "dot", "title": "before (2.67)\n    - Souleater: 0.14 (5)\n- Unleash: 0.11 (4)\n- Syphon Strike: 0.11 (4)\n    after (2.24)\n    - Bloodspiller: 0.25 (9)\n- Souleater: 0.17 (6)\n- Hard Slash: 0.11 (4)", "value": 36}, {"color": "#97c2fc", "id": "Stalwart Soul", "label": "Stalwart Soul", "shape": "dot", "title": "before (2.3)\n    - Unleash: 0.33 (30)\n- Flood of Shadow: 0.13 (12)\n- The Blackest Night: 0.1 (9)\n    after (2.34)\n    - Unleash: 0.24 (22)\n- Flood of Shadow: 0.18 (16)\n- Unmend: 0.12 (11)", "value": 91}, {"color": "pink", "id": "The Blackest Night", "label": "The Blackest Night", "shape": "dot", "title": "before (2.3)\n    - Bloodspiller: 0.17 (18)\n- Hard Slash: 0.16 (17)\n- Syphon Strike: 0.15 (16)\n    after (2.59)\n    - Syphon Strike: 0.15 (16)\n- Hard Slash: 0.13 (14)\n- Souleater: 0.12 (13)", "value": 107}, {"color": "#97c2fc", "id": "Reprisal", "label": "Reprisal", "shape": "dot", "title": "before (2.11)\n    - Hard Slash: 0.25 (17)\n- Souleater: 0.19 (13)\n- Syphon Strike: 0.18 (12)\n    after (2.12)\n    - Syphon Strike: 0.25 (17)\n- Souleater: 0.21 (14)\n- Hard Slash: 0.15 (10)", "value": 68}, {"color": "#97c2fc", "id": "Abyssal Drain", "label": "Abyssal Drain", "shape": "dot", "title": "before (1.71)\n    - Unleash: 0.29 (4)\n- Quietus: 0.21 (3)\n- Stalwart Soul: 0.14 (2)\n    after (1.56)\n    - Quietus: 0.5 (7)\n- Stalwart Soul: 0.14 (2)\n- Delirium: 0.07 (1)", "value": 14}, {"color": "pink", "id": "Delirium", "label": "Delirium", "shape": "dot", "title": "before (2.35)\n    - Bloodspiller: 0.19 (29)\n- Syphon Strike: 0.17 (26)\n- Souleater: 0.16 (25)\n    after (1.82)\n    - Bloodspiller: 0.56 (88)\n- Edge of Shadow: 0.08 (13)\n- Quietus: 0.06 (9)", "value": 156}, {"color": "#97c2fc", "id": "Quietus", "label": "Quietus", "shape": "dot", "title": "before (2.3)\n    - Flood of Shadow: 0.21 (14)\n- Delirium: 0.14 (9)\n- Stalwart Soul: 0.12 (8)\n    after (2.24)\n    - Flood of Shadow: 0.35 (23)\n- Unleash: 0.12 (8)\n- Salted Earth/Dark: 0.12 (8)", "value": 68}, {"color": "pink", "id": "Shadowbringer", "label": "Shadowbringer", "shape": "dot", "title": "before (2.11)\n    - Bloodspiller: 0.4 (71)\n- Edge of Shadow: 0.16 (29)\n- Living/Disesteem: 0.08 (14)\n    after (2.19)\n    - Edge of Shadow: 0.33 (58)\n- Bloodspiller: 0.25 (44)\n- Living/Disesteem: 0.07 (13)", "value": 177}, {"color": "pink", "id": "Bloodspiller", "label": "Bloodspiller", "shape": "dot", "title": "before (2.21)\n    - Edge of Shadow: 0.29 (204)\n- Souleater: 0.17 (119)\n- Delirium: 0.13 (88)\n    after (2.34)\n    - Edge of Shadow: 0.23 (159)\n- Hard Slash: 0.2 (140)\n- Shadowbringer: 0.1 (71)", "value": 791}, {"color": "pink", "id": "Hard Slash", "label": "Hard Slash", "shape": "dot", "title": "before (1.76)\n    - Souleater: 0.5 (359)\n- Bloodspiller: 0.2 (140)\n- Edge of Shadow: 0.08 (60)\n    after (1.42)\n    - Syphon Strike: 0.68 (487)\n- Edge of Shadow: 0.07 (47)\n- Salted Earth/Dark: 0.04 (27)", "value": 721}, {"color": "pink", "id": "Salted Earth/Dark", "label": "Salted Earth/Dark", "shape": "dot", "title": "before (2.12)\n    - Bloodspiller: 0.33 (67)\n- Hard Slash: 0.13 (27)\n- Souleater: 0.13 (26)\n    after (2.35)\n    - Bloodspiller: 0.2 (42)\n- Edge of Shadow: 0.15 (30)\n- Syphon Strike: 0.13 (26)", "value": 208}, {"color": "pink", "id": "Living/Disesteem", "label": "Living/Disesteem", "shape": "dot", "title": "before (2.53)\n    - Edge of Shadow: 0.22 (36)\n- Hard Slash: 0.14 (22)\n- Bloodspiller: 0.1 (17)\n    after (2.52)\n    - Bloodspiller: 0.17 (27)\n- Edge of Shadow: 0.15 (25)\n- Syphon Strike: 0.12 (20)", "value": 169}, {"color": "#97c2fc", "id": "Oblation", "label": "Oblation", "shape": "dot", "title": "before (2.44)\n    - Syphon Strike: 0.17 (14)\n- The Blackest Night: 0.14 (12)\n- Hard Slash: 0.13 (11)\n    after (2.25)\n    - Hard Slash: 0.2 (17)\n- Syphon Strike: 0.19 (16)\n- Souleater: 0.16 (13)", "value": 86}, {"color": "#97c2fc", "id": "Arm\u0027s Length", "label": "Arm\u0027s Length", "shape": "dot", "title": "before (1.93)\n    - Bloodspiller: 0.31 (4)\n- Oblation: 0.15 (2)\n- Souleater: 0.15 (2)\n    after (1.93)\n    - Stalwart Soul: 0.31 (4)\n- Hard Slash: 0.15 (2)\n- Souleater: 0.15 (2)", "value": 13}, {"color": "pink", "id": "Carve and Spit", "label": "Carve and Spit", "shape": "dot", "title": "before (1.91)\n    - Bloodspiller: 0.49 (70)\n- Edge of Shadow: 0.1 (14)\n- Salted Earth/Dark: 0.06 (9)\n    after (1.9)\n    - Bloodspiller: 0.45 (64)\n- Edge of Shadow: 0.17 (25)\n- Shadowbringer: 0.08 (12)", "value": 143}, {"color": "pink", "id": "Edge of Shadow", "label": "Edge of Shadow", "shape": "dot", "title": "before (2.03)\n    - Bloodspiller: 0.32 (159)\n- Syphon Strike: 0.15 (72)\n- Shadowbringer: 0.12 (58)\n    after (1.79)\n    - Bloodspiller: 0.42 (204)\n- Souleater: 0.15 (75)\n- Hard Slash: 0.12 (60)", "value": 505}, {"color": "pink", "id": "Syphon Strike", "label": "Syphon Strike", "shape": "dot", "title": "before (1.4)\n    - Hard Slash: 0.68 (487)\n- Edge of Shadow: 0.06 (44)\n- Bloodspiller: 0.04 (28)\n    after (1.46)\n    - Souleater: 0.64 (451)\n- Edge of Shadow: 0.1 (72)\n- Bloodspiller: 0.04 (31)", "value": 711}, {"color": "pink", "id": "Souleater", "label": "Souleater", "shape": "dot", "title": "before (1.45)\n    - Syphon Strike: 0.65 (451)\n- Edge of Shadow: 0.11 (75)\n- Bloodspiller: 0.05 (37)\n    after (1.74)\n    - Hard Slash: 0.52 (359)\n- Bloodspiller: 0.17 (119)\n- Edge of Shadow: 0.06 (42)", "value": 700}, {"color": "#97c2fc", "id": "Shadowed Vigil", "label": "Shadowed Vigil", "shape": "dot", "title": "before (2.28)\n    - Bloodspiller: 0.26 (11)\n- Souleater: 0.16 (7)\n- Hard Slash: 0.12 (5)\n    after (2.57)\n    - Hard Slash: 0.19 (8)\n- Oblation: 0.12 (5)\n- Bloodspiller: 0.09 (4)", "value": 43}, {"color": "#97c2fc", "id": "Living Dead", "label": "Living Dead", "shape": "dot", "title": "before (2.23)\n    - Hard Slash: 0.18 (3)\n- Unleash: 0.12 (2)\n- Quietus: 0.12 (2)\n    after (2.12)\n    - Bloodspiller: 0.18 (3)\n- Souleater: 0.18 (3)\n- Stalwart Soul: 0.12 (2)", "value": 17}, {"color": "#97c2fc", "id": "Grit", "label": "Grit", "shape": "dot", "title": "before (1.75)\n    - Bloodspiller: 0.35 (7)\n- Hard Slash: 0.25 (5)\n- Souleater: 0.15 (3)\n    after (1.57)\n    - Hard Slash: 0.43 (9)\n- Syphon Strike: 0.24 (5)\n- Bloodspiller: 0.14 (3)", "value": 21}, {"color": "#97c2fc", "id": "Provoke", "label": "Provoke", "shape": "dot", "title": "before (2.25)\n    - Unleash: 0.19 (5)\n- Bloodspiller: 0.19 (5)\n- Unmend: 0.11 (3)\n    after (2.12)\n    - Unmend: 0.24 (7)\n- Hard Slash: 0.17 (5)\n- Souleater: 0.14 (4)", "value": 29}, {"color": "#97c2fc", "id": "Dark Mind", "label": "Dark Mind", "shape": "dot", "title": "before (2.04)\n    - Syphon Strike: 0.18 (6)\n- Souleater: 0.18 (6)\n- Hard Slash: 0.15 (5)\n    after (2.29)\n    - Oblation: 0.21 (7)\n- Souleater: 0.15 (5)\n- Syphon Strike: 0.12 (4)", "value": 34}, {"color": "#97c2fc", "id": "Dark Missionary", "label": "Dark Missionary", "shape": "dot", "title": "before (2.14)\n    - Souleater: 0.28 (16)\n- Syphon Strike: 0.19 (11)\n- Hard Slash: 0.12 (7)\n    after (2.08)\n    - Souleater: 0.23 (13)\n- Hard Slash: 0.21 (12)\n- Bloodspiller: 0.18 (10)", "value": 57}, {"color": "#97c2fc", "id": "Shirk", "label": "Shirk", "shape": "dot", "title": "before (1.68)\n    - Hard Slash: 0.33 (3)\n- Syphon Strike: 0.22 (2)\n- Bloodspiller: 0.11 (1)\n    after (1.21)\n    - Syphon Strike: 0.44 (4)\n- Souleater: 0.33 (3)\n- Hard Slash: 0.11 (1)", "value": 9}, {"color": "#97c2fc", "id": "Interject", "label": "Interject", "shape": "dot", "title": "before (0.56)\n    - Souleater: 0.75 (3)\n- Bloodspiller: 0.25 (1)\n    after (1.1)\n    - Hard Slash: 0.33 (1)\n- Bloodspiller: 0.33 (1)\n- Syphon Strike: 0.33 (1)", "value": 4}]);
+                  edges = new vis.DataSet([{"from": "Unleash", "to": "Flood of Shadow", "width": 0.265625}, {"from": "Stalwart Soul", "to": "Unleash", "width": 0.24175824175824176}, {"from": "Unleash", "to": "Abyssal Drain", "width": 0.2857142857142857}, {"from": "Quietus", "to": "Flood of Shadow", "width": 0.3484848484848485}, {"from": "Bloodspiller", "to": "Hard Slash", "width": 0.20028612303290416}, {"from": "Stalwart Soul", "to": "Flood of Shadow", "width": 0.17582417582417584}, {"from": "Arm\u0027s Length", "to": "Stalwart Soul", "width": 0.3076923076923077}, {"from": "Delirium", "to": "Bloodspiller", "width": 0.5641025641025641}, {"color": "red", "from": "Bloodspiller", "to": "Carve and Spit", "weight": 1, "width": 0.48951048951048953}, {"color": "red", "from": "Carve and Spit", "to": "Edge of Shadow", "weight": 1, "width": 0.17482517482517482}, {"color": "red", "from": "Edge of Shadow", "to": "Bloodspiller", "weight": 1, "width": 0.4171779141104294}, {"color": "red", "from": "Bloodspiller", "to": "Shadowbringer", "weight": 1, "width": 0.4034090909090909}, {"from": "Hard Slash", "to": "Syphon Strike", "width": 0.6782729805013927}, {"color": "red", "from": "Syphon Strike", "to": "Souleater", "weight": 1, "width": 0.6370056497175142}, {"from": "Souleater", "to": "Hard Slash", "width": 0.5172910662824207}, {"from": "Souleater", "to": "Bloodspiller", "width": 0.17146974063400577}, {"color": "red", "from": "Bloodspiller", "to": "Salted Earth/Dark", "weight": 1, "width": 0.32682926829268294}, {"color": "red", "from": "Edge of Shadow", "to": "Living/Disesteem", "weight": 1, "width": 0.2222222222222222}, {"from": "Stalwart Soul", "to": "Unmend", "width": 0.171875}, {"from": "Quietus", "to": "Abyssal Drain", "width": 0.21428571428571427}, {"from": "Oblation", "to": "Syphon Strike", "width": 0.1927710843373494}, {"from": "Provoke", "to": "Unmend", "width": 0.2413793103448276}, {"from": "Dark Missionary", "to": "Bloodspiller", "width": 0.17543859649122806}, {"color": "red", "from": "Shadowbringer", "to": "Edge of Shadow", "weight": 1, "width": 0.32954545454545453}, {"from": "Hard Slash", "to": "Reprisal", "width": 0.25}, {"from": "Reprisal", "to": "Syphon Strike", "width": 0.25}, {"from": "Souleater", "to": "Reprisal", "width": 0.19117647058823528}, {"from": "Hard Slash", "to": "Living Dead", "width": 0.17647058823529413}, {"from": "Living Dead", "to": "Bloodspiller", "width": 0.17647058823529413}, {"from": "Unleash", "to": "Provoke", "width": 0.18518518518518517}, {"from": "Bloodspiller", "to": "Shadowed Vigil", "width": 0.2558139534883721}, {"from": "Syphon Strike", "to": "Dark Mind", "width": 0.17647058823529413}, {"from": "Dark Missionary", "to": "Souleater", "width": 0.22807017543859648}, {"from": "Souleater", "to": "Dark Mind", "width": 0.17647058823529413}, {"from": "Bloodspiller", "to": "Arm\u0027s Length", "width": 0.3076923076923077}, {"from": "Oblation", "to": "Hard Slash", "width": 0.20481927710843373}, {"from": "Syphon Strike", "to": "Dark Missionary", "width": 0.19298245614035087}, {"from": "Shadowed Vigil", "to": "Hard Slash", "width": 0.18604651162790697}, {"from": "Dark Missionary", "to": "Hard Slash", "width": 0.21052631578947367}, {"from": "Hard Slash", "to": "Shirk", "width": 0.3333333333333333}, {"from": "Shirk", "to": "Syphon Strike", "width": 0.4444444444444444}, {"from": "Rampart", "to": "Bloodspiller", "width": 0.25}, {"from": "Dark Mind", "to": "Oblation", "width": 0.20588235294117646}, {"from": "Provoke", "to": "Hard Slash", "width": 0.1724137931034483}, {"from": "Souleater", "to": "Interject", "width": 0.75}, {"from": "Interject", "to": "Hard Slash", "width": 0.3333333333333333}, {"from": "Interject", "to": "Bloodspiller", "width": 0.3333333333333333}, {"from": "Living Dead", "to": "Souleater", "width": 0.17647058823529413}, {"from": "Shirk", "to": "Souleater", "width": 0.3333333333333333}, {"from": "Bloodspiller", "to": "Provoke", "width": 0.18518518518518517}, {"from": "Grit", "to": "Hard Slash", "width": 0.42857142857142855}, {"from": "Grit", "to": "Syphon Strike", "width": 0.23809523809523808}, {"from": "Bloodspiller", "to": "Grit", "width": 0.35}, {"from": "Interject", "to": "Syphon Strike", "width": 0.3333333333333333}, {"color": "red", "from": "The Blackest Night", "to": "Unmend", "weight": 1, "width": 1.0}, {"color": "red", "from": "Unmend", "to": "Hard Slash", "weight": 1, "width": 1.0}, {"color": "red", "from": "Hard Slash", "to": "Edge of Shadow", "weight": 1, "width": 1.0}, {"color": "red", "from": "Living/Disesteem", "to": "Syphon Strike", "weight": 1, "width": 0.5}, {"color": "red", "from": "Souleater", "to": "Delirium", "weight": 1, "width": 1.0}, {"color": "red", "from": "Delirium", "to": "Living/Disesteem", "weight": 1, "width": 1.0}, {"color": "red", "from": "Living/Disesteem", "to": "Salted Earth/Dark", "weight": 1, "width": 0.5}, {"color": "red", "from": "Salted Earth/Dark", "to": "Edge of Shadow", "weight": 1, "width": 1.0}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": true,
+        "filter": [
+            "physics"
+        ]
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+                  // if this network requires displaying the configure window,
+                  // put it in its div
+                  options.configure["container"] = document.getElementById("config");
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

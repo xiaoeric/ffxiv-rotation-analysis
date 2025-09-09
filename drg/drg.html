@@ -1,0 +1,170 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 600px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+             #config {
+                 float: left;
+                 width: 400px;
+                 height: 600px;
+             }
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+            <div id="config"></div>
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#97c2fc", "id": "Elusive Jump", "label": "Elusive Jump", "shape": "dot", "title": "before (2.26)\n    - Fang and Claw: 0.24 (11)\n- Coerthan Torment: 0.11 (5)\n- Jump/Mirage: 0.11 (5)\n    after (1.83)\n    - Piercing Talon: 0.42 (20)\n- Winged Glide: 0.19 (9)\n- True Thrust: 0.08 (4)", "value": 49}, {"color": "#97c2fc", "id": "Winged Glide", "label": "Winged Glide", "shape": "dot", "title": "before (2.27)\n    - Piercing Talon: 0.24 (12)\n- Elusive Jump: 0.18 (9)\n- Jump/Mirage: 0.16 (8)\n    after (1.98)\n    - True Thrust: 0.32 (20)\n- Doom Spike: 0.18 (11)\n- Fang and Claw: 0.18 (11)", "value": 62}, {"color": "#97c2fc", "id": "Doom Spike", "label": "Doom Spike", "shape": "dot", "title": "before (2.14)\n    - Coerthan Torment: 0.42 (54)\n- Winged Glide: 0.09 (11)\n- Geir/Nastrond: 0.09 (11)\n    after (1.96)\n    - Sonic Thrust: 0.36 (46)\n- Wyrmwind Thrust: 0.2 (26)\n- Jump/Mirage: 0.11 (14)", "value": 129}, {"color": "pink", "id": "Lance Charge", "label": "Lance Charge", "shape": "dot", "title": "before (2.34)\n    - True Thrust: 0.22 (34)\n- Fang and Claw: 0.21 (33)\n- Spiral Blow: 0.12 (19)\n    after (2.35)\n    - Geir/Nastrond: 0.25 (39)\n- Battle Litany: 0.18 (28)\n- Chaotic Spring: 0.1 (16)", "value": 156}, {"color": "pink", "id": "Geir/Nastrond", "label": "Geir/Nastrond", "shape": "dot", "title": "before (2.64)\n    - Battle Litany: 0.13 (41)\n- Lance Charge: 0.12 (39)\n- Jump/Mirage: 0.12 (38)\n    after (2.55)\n    - Jump/Mirage: 0.15 (49)\n- Fang and Claw: 0.14 (46)\n- True Thrust: 0.14 (44)", "value": 334}, {"color": "#97c2fc", "id": "Sonic Thrust", "label": "Sonic Thrust", "shape": "dot", "title": "before (1.86)\n    - Doom Spike: 0.37 (46)\n- Jump/Mirage: 0.17 (21)\n- Wyrmwind Thrust: 0.17 (21)\n    after (2.1)\n    - Coerthan Torment: 0.34 (43)\n- Jump/Mirage: 0.14 (18)\n- Life Surge: 0.14 (17)", "value": 125}, {"color": "pink", "id": "Battle Litany", "label": "Battle Litany", "shape": "dot", "title": "before (2.09)\n    - Lance Charge: 0.32 (28)\n- Fang and Claw: 0.16 (14)\n- Chaotic Spring: 0.14 (12)\n    after (1.92)\n    - Geir/Nastrond: 0.47 (41)\n- Fang and Claw: 0.1 (9)\n- True Thrust: 0.07 (6)", "value": 87}, {"color": "pink", "id": "Dragonfire/Rise", "label": "Dragonfire/Rise", "shape": "dot", "title": "before (2.56)\n    - Fang and Claw: 0.18 (31)\n- Star: 0.11 (19)\n- Chaotic Spring: 0.11 (19)\n    after (2.59)\n    - Jump/Mirage: 0.15 (26)\n- Fang and Claw: 0.12 (21)\n- Geir/Nastrond: 0.1 (18)", "value": 172}, {"color": "#97c2fc", "id": "Coerthan Torment", "label": "Coerthan Torment", "shape": "dot", "title": "before (1.95)\n    - Sonic Thrust: 0.37 (43)\n- Life Surge: 0.19 (22)\n- Jump/Mirage: 0.15 (18)\n    after (2.01)\n    - Doom Spike: 0.46 (54)\n- Star: 0.09 (10)\n- Geir/Nastrond: 0.08 (9)", "value": 117}, {"color": "pink", "id": "Jump/Mirage", "label": "Jump/Mirage", "shape": "dot", "title": "before (2.58)\n    - Fang and Claw: 0.18 (89)\n- True Thrust: 0.12 (61)\n- Geir/Nastrond: 0.1 (49)\n    after (2.65)\n    - Fang and Claw: 0.18 (91)\n- True Thrust: 0.15 (75)\n- Wheeling Thrust: 0.08 (41)", "value": 563}, {"color": "pink", "id": "Life Surge", "label": "Life Surge", "shape": "dot", "title": "before (2.22)\n    - Lance Barrage: 0.21 (51)\n- Wheeling Thrust: 0.18 (44)\n- Jump/Mirage: 0.15 (36)\n    after (1.92)\n    - Fang and Claw: 0.34 (82)\n- Heavens\u0027 Thrust: 0.22 (54)\n- Geir/Nastrond: 0.11 (26)", "value": 244}, {"color": "pink", "id": "Star", "label": "Star", "shape": "dot", "title": "before (2.46)\n    - Fang and Claw: 0.23 (72)\n- True Thrust: 0.19 (58)\n- Heavens\u0027 Thrust: 0.08 (26)\n    after (2.51)\n    - Fang and Claw: 0.19 (59)\n- True Thrust: 0.13 (41)\n- Lance Barrage: 0.1 (32)", "value": 307}, {"color": "pink", "id": "Wyrmwind Thrust", "label": "Wyrmwind Thrust", "shape": "dot", "title": "before (2.11)\n    - True Thrust: 0.45 (149)\n- Doom Spike: 0.08 (26)\n- Jump/Mirage: 0.07 (25)\n    after (2.21)\n    - Spiral Blow: 0.41 (137)\n- Lance Barrage: 0.08 (26)\n- Jump/Mirage: 0.07 (23)", "value": 334}, {"color": "#97c2fc", "id": "Bloodbath", "label": "Bloodbath", "shape": "dot", "title": "before (2.25)\n    - Fang and Claw: 0.2 (5)\n- Wheeling Thrust: 0.16 (4)\n- True Thrust: 0.12 (3)\n    after (2.4)\n    - Fang and Claw: 0.24 (6)\n- Heavens\u0027 Thrust: 0.16 (4)\n- Wheeling Thrust: 0.08 (2)", "value": 25}, {"color": "#97c2fc", "id": "True North", "label": "True North", "shape": "dot", "title": "before (2.05)\n    - Spiral Blow: 0.4 (31)\n- Heavens\u0027 Thrust: 0.14 (11)\n- Fang and Claw: 0.06 (5)\n    after (1.61)\n    - Chaotic Spring: 0.48 (37)\n- Fang and Claw: 0.21 (16)\n- Wheeling Thrust: 0.12 (9)", "value": 77}, {"color": "#97c2fc", "id": "Second Wind", "label": "Second Wind", "shape": "dot", "title": "before (2.17)\n    - Heavens\u0027 Thrust: 0.18 (3)\n- True Thrust: 0.18 (3)\n- Lance Barrage: 0.18 (3)\n    after (2.07)\n    - True Thrust: 0.24 (4)\n- Fang and Claw: 0.18 (3)\n- Chaotic Spring: 0.12 (2)", "value": 17}, {"color": "pink", "id": "True Thrust", "label": "True Thrust", "shape": "dot", "title": "before (1.69)\n    - Fang and Claw: 0.53 (322)\n- Jump/Mirage: 0.12 (75)\n- Geir/Nastrond: 0.07 (44)\n    after (2.03)\n    - Wyrmwind Thrust: 0.25 (149)\n- Lance Barrage: 0.23 (137)\n- Spiral Blow: 0.14 (85)", "value": 607}, {"color": "pink", "id": "Spiral Blow", "label": "Spiral Blow", "shape": "dot", "title": "before (1.59)\n    - Wyrmwind Thrust: 0.44 (137)\n- True Thrust: 0.28 (85)\n- Jump/Mirage: 0.07 (22)\n    after (1.9)\n    - Chaotic Spring: 0.47 (143)\n- True North: 0.1 (31)\n- Jump/Mirage: 0.1 (31)", "value": 309}, {"color": "pink", "id": "Chaotic Spring", "label": "Chaotic Spring", "shape": "dot", "title": "before (1.84)\n    - Spiral Blow: 0.47 (143)\n- True North: 0.12 (37)\n- Jump/Mirage: 0.09 (26)\n    after (1.64)\n    - Wheeling Thrust: 0.56 (170)\n- Jump/Mirage: 0.1 (31)\n- Star: 0.07 (21)", "value": 306}, {"color": "pink", "id": "Wheeling Thrust", "label": "Wheeling Thrust", "shape": "dot", "title": "before (1.62)\n    - Chaotic Spring: 0.56 (170)\n- Jump/Mirage: 0.14 (41)\n- Geir/Nastrond: 0.07 (22)\n    after (1.59)\n    - Fang and Claw: 0.51 (153)\n- Jump/Mirage: 0.15 (45)\n- Life Surge: 0.15 (44)", "value": 302}, {"color": "pink", "id": "Fang and Claw", "label": "Fang and Claw", "shape": "dot", "title": "before (2.16)\n    - Wheeling Thrust: 0.22 (153)\n- Heavens\u0027 Thrust: 0.21 (145)\n- Jump/Mirage: 0.13 (91)\n    after (1.95)\n    - True Thrust: 0.47 (322)\n- Jump/Mirage: 0.13 (89)\n- Star: 0.1 (72)", "value": 839}, {"color": "pink", "id": "Lance Barrage", "label": "Lance Barrage", "shape": "dot", "title": "before (1.74)\n    - True Thrust: 0.48 (137)\n- Jump/Mirage: 0.12 (33)\n- Star: 0.11 (32)\n    after (1.67)\n    - Heavens\u0027 Thrust: 0.48 (135)\n- Life Surge: 0.18 (51)\n- Jump/Mirage: 0.13 (36)", "value": 286}, {"color": "pink", "id": "Heavens\u0027 Thrust", "label": "Heavens\u0027 Thrust", "shape": "dot", "title": "before (1.61)\n    - Lance Barrage: 0.49 (135)\n- Life Surge: 0.19 (54)\n- Jump/Mirage: 0.1 (28)\n    after (1.69)\n    - Fang and Claw: 0.52 (145)\n- Jump/Mirage: 0.13 (36)\n- Star: 0.09 (26)", "value": 278}, {"color": "#97c2fc", "id": "Feint", "label": "Feint", "shape": "dot", "title": "before (1.86)\n    - Fang and Claw: 0.37 (19)\n- True Thrust: 0.24 (12)\n- Spiral Blow: 0.1 (5)\n    after (2.14)\n    - True Thrust: 0.29 (15)\n- Fang and Claw: 0.2 (10)\n- Spiral Blow: 0.14 (7)", "value": 51}, {"color": "#97c2fc", "id": "Leg Sweep", "label": "Leg Sweep", "shape": "dot", "title": "before (0.69)\n    - Chaotic Spring: 0.5 (1)\n- Wyrmwind Thrust: 0.5 (1)\n    after (0.69)\n    - Wheeling Thrust: 0.5 (1)\n- Sonic Thrust: 0.5 (1)", "value": 2}, {"color": "#97c2fc", "id": "Piercing Talon", "label": "Piercing Talon", "shape": "dot", "title": "before (1.68)\n    - Elusive Jump: 0.54 (20)\n- Fang and Claw: 0.14 (5)\n- Jump/Mirage: 0.08 (3)\n    after (1.94)\n    - Winged Glide: 0.32 (12)\n- Jump/Mirage: 0.21 (8)\n- True Thrust: 0.16 (6)", "value": 39}, {"color": "#97c2fc", "id": "Arm\u0027s Length", "label": "Arm\u0027s Length", "shape": "dot", "title": "before (1.89)\n    - Fang and Claw: 0.22 (2)\n- Heavens\u0027 Thrust: 0.22 (2)\n- Doom Spike: 0.11 (1)\n    after (1.27)\n    - True Thrust: 0.44 (4)\n- True North: 0.22 (2)\n- Fang and Claw: 0.22 (2)", "value": 9}]);
+                  edges = new vis.DataSet([{"from": "Elusive Jump", "to": "Winged Glide", "width": 0.1875}, {"from": "Winged Glide", "to": "Doom Spike", "width": 0.1774193548387097}, {"from": "Lance Charge", "to": "Geir/Nastrond", "width": 0.25}, {"from": "Life Surge", "to": "Coerthan Torment", "width": 0.18803418803418803}, {"from": "Doom Spike", "to": "Wyrmwind Thrust", "width": 0.203125}, {"from": "Doom Spike", "to": "Sonic Thrust", "width": 0.359375}, {"from": "Sonic Thrust", "to": "Coerthan Torment", "width": 0.344}, {"from": "Coerthan Torment", "to": "Doom Spike", "width": 0.46153846153846156}, {"from": "Wheeling Thrust", "to": "Life Surge", "width": 0.18032786885245902}, {"color": "red", "from": "Life Surge", "to": "Fang and Claw", "weight": 1, "width": 0.3360655737704918}, {"color": "red", "from": "Fang and Claw", "to": "True Thrust", "weight": 1, "width": 0.46734397677793904}, {"color": "red", "from": "True Thrust", "to": "Wyrmwind Thrust", "weight": 1, "width": 0.24750830564784054}, {"from": "Lance Barrage", "to": "Life Surge", "width": 0.18085106382978725}, {"color": "red", "from": "Life Surge", "to": "Heavens\u0027 Thrust", "weight": 1, "width": 0.22131147540983606}, {"from": "Heavens\u0027 Thrust", "to": "Fang and Claw", "width": 0.5215827338129496}, {"from": "Fang and Claw", "to": "Jump/Mirage", "width": 0.17519685039370078}, {"from": "Winged Glide", "to": "True Thrust", "width": 0.3225806451612903}, {"from": "Spiral Blow", "to": "True North", "width": 0.4025974025974026}, {"from": "True North", "to": "Chaotic Spring", "width": 0.4805194805194805}, {"from": "Chaotic Spring", "to": "Wheeling Thrust", "width": 0.5610561056105611}, {"from": "Wheeling Thrust", "to": "Fang and Claw", "width": 0.5066225165562914}, {"from": "True Thrust", "to": "Lance Charge", "width": 0.21794871794871795}, {"from": "Lance Charge", "to": "Battle Litany", "width": 0.1794871794871795}, {"from": "Fang and Claw", "to": "Star", "width": 0.23452768729641693}, {"color": "red", "from": "True Thrust", "to": "Star", "weight": 1, "width": 0.18892508143322476}, {"from": "Wyrmwind Thrust", "to": "Spiral Blow", "width": 0.41389728096676737}, {"from": "True Thrust", "to": "Lance Barrage", "width": 0.22757475083056478}, {"from": "Lance Barrage", "to": "Heavens\u0027 Thrust", "width": 0.4787234042553192}, {"from": "Fang and Claw", "to": "Feint", "width": 0.37254901960784315}, {"from": "Feint", "to": "True Thrust", "width": 0.29411764705882354}, {"from": "Heavens\u0027 Thrust", "to": "Second Wind", "width": 0.17647058823529413}, {"from": "Second Wind", "to": "Fang and Claw", "width": 0.17647058823529413}, {"from": "Fang and Claw", "to": "Lance Charge", "width": 0.21153846153846154}, {"from": "Spiral Blow", "to": "Chaotic Spring", "width": 0.46579804560260585}, {"color": "red", "from": "True Thrust", "to": "Spiral Blow", "weight": 1, "width": 0.2750809061488673}, {"from": "Chaotic Spring", "to": "Leg Sweep", "width": 0.5}, {"from": "Leg Sweep", "to": "Wheeling Thrust", "width": 0.5}, {"from": "Arm\u0027s Length", "to": "True North", "width": 0.2222222222222222}, {"from": "True Thrust", "to": "Second Wind", "width": 0.17647058823529413}, {"from": "True North", "to": "Fang and Claw", "width": 0.2077922077922078}, {"from": "Bloodbath", "to": "Fang and Claw", "width": 0.24}, {"from": "Fang and Claw", "to": "Arm\u0027s Length", "width": 0.2222222222222222}, {"from": "Arm\u0027s Length", "to": "True Thrust", "width": 0.4444444444444444}, {"from": "Elusive Jump", "to": "Piercing Talon", "width": 0.4166666666666667}, {"color": "red", "from": "Battle Litany", "to": "Geir/Nastrond", "weight": 1, "width": 0.47126436781609193}, {"color": "red", "from": "Fang and Claw", "to": "Dragonfire/Rise", "weight": 1, "width": 0.18023255813953487}, {"from": "Piercing Talon", "to": "Winged Glide", "width": 0.3157894736842105}, {"from": "Piercing Talon", "to": "Jump/Mirage", "width": 0.21052631578947367}, {"from": "Fang and Claw", "to": "Elusive Jump", "width": 0.2391304347826087}, {"from": "Winged Glide", "to": "Fang and Claw", "width": 0.1774193548387097}, {"from": "Wyrmwind Thrust", "to": "Leg Sweep", "width": 0.5}, {"from": "Leg Sweep", "to": "Sonic Thrust", "width": 0.5}, {"from": "Lance Barrage", "to": "Second Wind", "width": 0.17647058823529413}, {"from": "Heavens\u0027 Thrust", "to": "Arm\u0027s Length", "width": 0.2222222222222222}, {"color": "red", "from": "Spiral Blow", "to": "Lance Charge", "weight": 1, "width": 1.0}, {"color": "red", "from": "Lance Charge", "to": "Chaotic Spring", "weight": 1, "width": 1.0}, {"color": "red", "from": "Chaotic Spring", "to": "Battle Litany", "weight": 1, "width": 1.0}, {"color": "red", "from": "Geir/Nastrond", "to": "Wheeling Thrust", "weight": 1, "width": 0.5}, {"color": "red", "from": "Wheeling Thrust", "to": "Jump/Mirage", "weight": 1, "width": 1.0}, {"color": "red", "from": "Jump/Mirage", "to": "Life Surge", "weight": 1, "width": 0.5}, {"color": "red", "from": "Dragonfire/Rise", "to": "Geir/Nastrond", "weight": 1, "width": 0.5}, {"color": "red", "from": "Geir/Nastrond", "to": "True Thrust", "weight": 1, "width": 0.5}, {"color": "red", "from": "Star", "to": "Lance Barrage", "weight": 1, "width": 0.5}, {"color": "red", "from": "Star", "to": "Life Surge", "weight": 1, "width": 0.5}, {"color": "red", "from": "Heavens\u0027 Thrust", "to": "Dragonfire/Rise", "weight": 1, "width": 1.0}, {"color": "red", "from": "Dragonfire/Rise", "to": "Jump/Mirage", "weight": 1, "width": 0.5}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": true,
+        "filter": [
+            "physics"
+        ]
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+                  // if this network requires displaying the configure window,
+                  // put it in its div
+                  options.configure["container"] = document.getElementById("config");
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

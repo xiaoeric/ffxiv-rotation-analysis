@@ -1,0 +1,440 @@
+Holy Spirit
+Fast Blade
+Reprisal
+Riot Blade
+Intervention
+Medicated
+Royal Authority
+Fight or Flight
+Imperator
+Goring Blade
+Circle of Scorn
+Expiacion
+Confiteor
+Intervene
+Intervene
+Blade of Faith
+Iron Will
+Blade of Truth
+Blade of Valor
+Blade of Honor
+Intervention
+Atonement
+Supplication
+Sepulchre
+Holy Spirit
+Fast Blade
+Riot Blade
+Royal Authority
+Atonement
+Circle of Scorn
+Expiacion
+Supplication
+Sepulchre
+Fast Blade
+Riot Blade
+Holy Spirit
+Royal Authority
+Holy Spirit
+Intervene
+Atonement
+Supplication
+Fast Blade
+Riot Blade
+Fight or Flight
+Imperator
+Goring Blade
+Circle of Scorn
+Expiacion
+Sepulchre
+Intervene
+Confiteor
+Blade of Faith
+Blade of Truth
+Blade of Valor
+Blade of Honor
+Royal Authority
+Atonement
+Supplication
+Divine Veil
+Reprisal
+Sepulchre
+Holy Spirit
+Fast Blade
+Passage of Arms
+Riot Blade
+Circle of Scorn
+Expiacion
+Royal Authority
+Atonement
+Supplication
+Sepulchre
+Holy Spirit
+Intervention
+Fast Blade
+Riot Blade
+Royal Authority
+Atonement
+Fast Blade
+Riot Blade
+Fight or Flight
+Imperator
+Goring Blade
+Circle of Scorn
+Expiacion
+Confiteor
+Intervene
+Blade of Faith
+Blade of Truth
+Intervene
+Blade of Valor
+Blade of Honor
+Supplication
+Sepulchre
+Holy Spirit
+Intervention
+Royal Authority
+Atonement
+Supplication
+Sepulchre
+Holy Spirit
+Circle of Scorn
+Expiacion
+Fast Blade
+Riot Blade
+Royal Authority
+Atonement
+Fast Blade
+Supplication
+Sepulchre
+Riot Blade
+Holy Spirit
+Divine Veil
+Royal Authority
+Reprisal
+Atonement
+Fight or Flight
+Imperator
+Goring Blade
+Circle of Scorn
+Expiacion
+Confiteor
+Intervene
+Blade of Faith
+Intervene
+Blade of Truth
+Blade of Valor
+Blade of Honor
+Holy Sheltron
+Supplication
+Sepulchre
+Holy Spirit
+Fast Blade
+Riot Blade
+Royal Authority
+Atonement
+Supplication
+Circle of Scorn
+Expiacion
+Sepulchre
+Provoke
+Holy Spirit
+Fast Blade
+Riot Blade
+Royal Authority
+Atonement
+Holy Sheltron
+Supplication
+Fast Blade
+Holy Spirit
+Guardian
+Holy Spirit
+Holy Spirit
+Riot Blade
+Fight or Flight
+Imperator
+Goring Blade
+Circle of Scorn
+Expiacion
+Confiteor
+Intervene
+Blade of Faith
+Intervene
+Blade of Truth
+Rampart
+Blade of Valor
+Blade of Honor
+Reprisal
+Sepulchre
+Royal Authority
+Holy Sheltron
+Atonement
+Supplication
+Sepulchre
+Holy Spirit
+Bulwark
+Divine Veil
+Fast Blade
+Riot Blade
+Circle of Scorn
+Expiacion
+Royal Authority
+Atonement
+Supplication
+Sepulchre
+Hallowed Ground
+Holy Spirit
+Fast Blade
+Riot Blade
+Royal Authority
+Shirk
+Atonement
+Fast Blade
+Medicated
+Riot Blade
+Fight or Flight
+Imperator
+Goring Blade
+Circle of Scorn
+Expiacion
+Confiteor
+Intervene
+Intervene
+Blade of Faith
+Blade of Truth
+Blade of Valor
+Blade of Honor
+Supplication
+Sepulchre
+Holy Spirit
+Royal Authority
+Atonement
+Supplication
+Sepulchre
+Holy Spirit
+Circle of Scorn
+Expiacion
+Fast Blade
+Riot Blade
+Royal Authority
+Atonement
+Supplication
+Sepulchre
+Holy Spirit
+Fast Blade
+Intervention
+Riot Blade
+Royal Authority
+Atonement
+Fight or Flight
+Imperator
+Goring Blade
+Circle of Scorn
+Expiacion
+Confiteor
+Intervene
+Intervene
+Blade of Faith
+Reprisal
+Blade of Truth
+Blade of Valor
+Blade of Honor
+Supplication
+Passage of Arms
+Sepulchre
+Divine Veil
+Holy Spirit
+Fast Blade
+Circle of Scorn
+Expiacion
+Riot Blade
+Royal Authority
+Atonement
+Supplication
+Sepulchre
+Intervention
+Holy Spirit
+Fast Blade
+Riot Blade
+Royal Authority
+Atonement
+Fast Blade
+Fight or Flight
+Imperator
+Goring Blade
+Circle of Scorn
+Expiacion
+Confiteor
+Intervene
+Blade of Faith
+Intervene
+Blade of Truth
+Blade of Valor
+Blade of Honor
+Supplication
+Sepulchre
+Rampart
+Holy Spirit
+Guardian
+Riot Blade
+Bulwark
+Royal Authority
+Intervention
+Atonement
+Holy Sheltron
+Supplication
+Sepulchre
+Holy Spirit
+Circle of Scorn
+Expiacion
+Fast Blade
+Riot Blade
+Royal Authority
+Atonement
+Supplication
+Sepulchre
+Fast Blade
+Intervention
+Riot Blade
+Holy Spirit
+Royal Authority
+Fight or Flight
+Imperator
+Goring Blade
+Intervene
+Divine Veil
+Confiteor
+Circle of Scorn
+Expiacion
+Blade of Faith
+Reprisal
+Intervene
+Blade of Truth
+Blade of Valor
+Blade of Honor
+Atonement
+Supplication
+Sepulchre
+Holy Spirit
+Fast Blade
+Riot Blade
+Royal Authority
+Intervention
+Atonement
+Supplication
+Circle of Scorn
+Expiacion
+Sepulchre
+Holy Spirit
+Fast Blade
+Riot Blade
+Royal Authority
+Atonement
+Rampart
+Supplication
+Fast Blade
+Holy Sheltron
+Riot Blade
+Holy Spirit
+Fight or Flight
+Imperator
+Goring Blade
+Intervene
+Confiteor
+Circle of Scorn
+Expiacion
+Blade of Faith
+Intervention
+Intervene
+Blade of Truth
+Blade of Valor
+Blade of Honor
+Sepulchre
+Reprisal
+Royal Authority
+Passage of Arms
+Holy Spirit
+Atonement
+Shirk
+Supplication
+Sepulchre
+Fast Blade
+Riot Blade
+Divine Veil
+Royal Authority
+Circle of Scorn
+Expiacion
+Atonement
+Supplication
+Sepulchre
+Intervention
+Fast Blade
+Riot Blade
+Holy Spirit
+Royal Authority
+Fast Blade
+Riot Blade
+Medicated
+Atonement
+Fight or Flight
+Imperator
+Goring Blade
+Intervene
+Supplication
+Circle of Scorn
+Expiacion
+Sepulchre
+Confiteor
+Blade of Faith
+Intervention
+Blade of Truth
+Intervene
+Blade of Valor
+Blade of Honor
+Holy Spirit
+Royal Authority
+Intervention
+Atonement
+Supplication
+Sepulchre
+Holy Spirit
+Fast Blade
+Riot Blade
+Circle of Scorn
+Expiacion
+Royal Authority
+Rampart
+Guardian
+Atonement
+Bulwark
+Supplication
+Reprisal
+Sepulchre
+Intervention
+Holy Spirit
+Fast Blade
+Riot Blade
+Royal Authority
+Atonement
+Fight or Flight
+Imperator
+Goring Blade
+Intervene
+Confiteor
+Intervene
+Divine Veil
+Blade of Faith
+Circle of Scorn
+Expiacion
+Blade of Truth
+Blade of Valor
+Blade of Honor
+Supplication
+Sepulchre
+Intervention
+Holy Spirit
+Fast Blade
+Riot Blade
+Royal Authority
+Holy Spirit
+Atonement

@@ -1,0 +1,393 @@
+Ruin III
+Summon Solar Bahamut
+Umbral Impulse
+Searing Light
+Umbral Impulse
+Umbral Impulse
+Energy Drain
+Sunflare
+Umbral Impulse
+Enkindle Solar Bahamut
+Searing Flash
+Umbral Impulse
+Necrotize
+Lux Solaris
+Umbral Impulse
+Necrotize
+Summon Titan II
+Topaz Rite
+Mountain Buster
+Topaz Rite
+Mountain Buster
+Topaz Rite
+Mountain Buster
+Topaz Rite
+Mountain Buster
+Summon Garuda II
+Swiftcast
+Slipstream
+Emerald Rite
+Emerald Rite
+Emerald Rite
+Emerald Rite
+Summon Ifrit II
+Ruin III
+Ruin III
+Addle
+Ruby Rite
+Ruby Rite
+Ruby Rite
+Ruby Rite
+Crimson Cyclone
+Radiant Aegis
+Crimson Strike
+Ruin IV
+Lucid Dreaming
+Summon Bahamut
+Enkindle Bahamut
+Deathflare
+Astral Impulse
+Astral Impulse
+Astral Impulse
+Energy Drain
+Astral Impulse
+Astral Impulse
+Astral Impulse
+Ruin III
+Ruin III
+Summon Titan II
+Topaz Rite
+Mountain Buster
+Topaz Rite
+Mountain Buster
+Topaz Rite
+Mountain Buster
+Topaz Rite
+Mountain Buster
+Summon Ifrit II
+Crimson Cyclone
+Crimson Strike
+Ruby Rite
+Ruby Rite
+Ruby Rite
+Ruby Rite
+Summon Garuda II
+Slipstream
+Slipstream
+Emerald Rite
+Emerald Rite
+Emerald Rite
+Emerald Rite
+Ruin IV
+Lucid Dreaming
+Summon Solar Bahamut
+Medicated
+Umbral Impulse
+Searing Light
+Umbral Impulse
+Necrotize
+Necrotize
+Umbral Impulse
+Energy Drain
+Sunflare
+Umbral Impulse
+Enkindle Solar Bahamut
+Searing Flash
+Umbral Impulse
+Necrotize
+Umbral Impulse
+Necrotize
+Summon Titan II
+Topaz Rite
+Mountain Buster
+Topaz Rite
+Mountain Buster
+Lux Solaris
+Topaz Rite
+Mountain Buster
+Topaz Rite
+Mountain Buster
+Surecast
+Summon Ifrit II
+Addle
+Ruby Rite
+Ruby Rite
+Ruby Rite
+Ruby Rite
+Crimson Cyclone
+Radiant Aegis
+Crimson Strike
+Summon Garuda II
+Slipstream
+Slipstream
+Emerald Rite
+Emerald Rite
+Emerald Rite
+Emerald Rite
+Ruin III
+Ruin III
+Ruin IV
+Lucid Dreaming
+Summon Phoenix
+Enkindle Phoenix
+Fountain of Fire
+Rekindle
+Fountain of Fire
+Fountain of Fire
+Energy Drain
+Fountain of Fire
+Fountain of Fire
+Fountain of Fire
+Summon Ifrit II
+Ruby Rite
+Ruby Rite
+Ruby Rite
+Ruby Rite
+Crimson Cyclone
+Crimson Strike
+Ruin III
+Ruin III
+Summon Titan II
+Topaz Rite
+Mountain Buster
+Topaz Rite
+Mountain Buster
+Topaz Rite
+Mountain Buster
+Topaz Rite
+Mountain Buster
+Summon Garuda II
+Slipstream
+Slipstream
+Emerald Rite
+Radiant Aegis
+Emerald Rite
+Emerald Rite
+Emerald Rite
+Ruin IV
+Lucid Dreaming
+Summon Solar Bahamut
+Umbral Impulse
+Searing Light
+Umbral Impulse
+Necrotize
+Necrotize
+Umbral Impulse
+Energy Drain
+Sunflare
+Umbral Impulse
+Enkindle Solar Bahamut
+Searing Flash
+Umbral Impulse
+Necrotize
+Umbral Impulse
+Necrotize
+Lux Solaris
+Summon Titan II
+Topaz Rite
+Mountain Buster
+Topaz Rite
+Mountain Buster
+Topaz Rite
+Mountain Buster
+Topaz Rite
+Mountain Buster
+Summon Ifrit II
+Crimson Cyclone
+Addle
+Crimson Strike
+Ruby Rite
+Ruby Rite
+Ruby Rite
+Ruby Rite
+Summon Garuda II
+Slipstream
+Slipstream
+Emerald Rite
+Emerald Rite
+Emerald Rite
+Emerald Rite
+Ruin III
+Ruin III
+Ruin IV
+Summon Bahamut
+Enkindle Bahamut
+Deathflare
+Astral Impulse
+Astral Impulse
+Astral Impulse
+Energy Drain
+Astral Impulse
+Lucid Dreaming
+Astral Impulse
+Astral Impulse
+Radiant Aegis
+Summon Ifrit II
+Crimson Cyclone
+Crimson Strike
+Ruby Rite
+Ruby Rite
+Ruby Rite
+Ruby Rite
+Summon Garuda II
+Slipstream
+Slipstream
+Emerald Rite
+Radiant Aegis
+Emerald Rite
+Emerald Rite
+Emerald Rite
+Summon Titan II
+Topaz Rite
+Mountain Buster
+Topaz Rite
+Mountain Buster
+Topaz Rite
+Mountain Buster
+Topaz Rite
+Mountain Buster
+Ruin III
+Ruin III
+Ruin IV
+Summon Solar Bahamut
+Umbral Impulse
+Searing Light
+Umbral Impulse
+Necrotize
+Necrotize
+Umbral Impulse
+Energy Drain
+Sunflare
+Umbral Impulse
+Enkindle Solar Bahamut
+Searing Flash
+Umbral Impulse
+Necrotize
+Umbral Impulse
+Necrotize
+Lucid Dreaming
+Summon Ifrit II
+Lux Solaris
+Crimson Cyclone
+Crimson Strike
+Addle
+Ruby Rite
+Ruby Rite
+Ruby Rite
+Ruby Rite
+Ruin III
+Ruin III
+Summon Garuda II
+Swiftcast
+Slipstream
+Emerald Rite
+Emerald Rite
+Emerald Rite
+Emerald Rite
+Summon Titan II
+Topaz Rite
+Mountain Buster
+Topaz Rite
+Mountain Buster
+Topaz Rite
+Mountain Buster
+Topaz Rite
+Mountain Buster
+Ruin IV
+Summon Phoenix
+Enkindle Phoenix
+Fountain of Fire
+Rekindle
+Fountain of Fire
+Fountain of Fire
+Energy Drain
+Fountain of Fire
+Fountain of Fire
+Fountain of Fire
+Summon Ifrit II
+Ruby Rite
+Ruby Rite
+Crimson Cyclone
+Crimson Strike
+Swiftcast
+Ruby Rite
+Summon Titan II
+Topaz Rite
+Mountain Buster
+Topaz Rite
+Mountain Buster
+Topaz Rite
+Mountain Buster
+Topaz Rite
+Mountain Buster
+Ruin III
+Ruin III
+Summon Garuda II
+Surecast
+Emerald Rite
+Emerald Rite
+Emerald Rite
+Emerald Rite
+Ruin IV
+Lucid Dreaming
+Addle
+Slipstream
+Slipstream
+Summon Solar Bahamut
+Medicated
+Umbral Impulse
+Searing Light
+Umbral Impulse
+Necrotize
+Necrotize
+Umbral Impulse
+Energy Drain
+Sunflare
+Umbral Impulse
+Enkindle Solar Bahamut
+Searing Flash
+Umbral Impulse
+Necrotize
+Umbral Impulse
+Necrotize
+Summon Ifrit II
+Crimson Cyclone
+Crimson Strike
+Ruby Rite
+Ruby Rite
+Ruby Rite
+Ruby Rite
+Ruin III
+Ruin III
+Summon Garuda II
+Swiftcast
+Slipstream
+Emerald Rite
+Emerald Rite
+Emerald Rite
+Emerald Rite
+Radiant Aegis
+Summon Titan II
+Sprint
+Topaz Rite
+Mountain Buster
+Topaz Rite
+Mountain Buster
+Topaz Rite
+Mountain Buster
+Topaz Rite
+Mountain Buster
+Radiant Aegis
+Ruin IV
+Lucid Dreaming
+Summon Bahamut
+Enkindle Bahamut
+Deathflare
+Astral Impulse
+Astral Impulse
+Astral Impulse
+Energy Drain
+Necrotize
+Astral Impulse
+Necrotize
+Astral Impulse

@@ -1,0 +1,403 @@
+Air Anchor
+Checkmate
+Double Check
+Drill
+Barrel Stabilizer
+Double Check
+Chain Saw
+Checkmate
+Double Check
+Excavator
+Reassemble
+Automaton Queen
+Drill
+Wildfire
+Hypercharge
+Blazing Shot
+Checkmate
+Blazing Shot
+Double Check
+Blazing Shot
+Checkmate
+Blazing Shot
+Double Check
+Blazing Shot
+Checkmate
+Full Metal Field
+Double Check
+Checkmate
+Drill
+Heated Split Shot
+Heated Slug Shot
+Heated Clean Shot
+Heated Split Shot
+Heated Slug Shot
+Heated Clean Shot
+Air Anchor
+Drill
+Heated Split Shot
+Checkmate
+Heated Slug Shot
+Double Check
+Heated Clean Shot
+Heated Split Shot
+Heated Slug Shot
+Heated Clean Shot
+Heated Split Shot
+Reassemble
+Drill
+Chain Saw
+Excavator
+Automaton Queen
+Hypercharge
+Blazing Shot
+Double Check
+Blazing Shot
+Checkmate
+Blazing Shot
+Tactician
+Blazing Shot
+Double Check
+Blazing Shot
+Checkmate
+Heated Slug Shot
+Double Check
+Checkmate
+Air Anchor
+Drill
+Heated Clean Shot
+Heated Split Shot
+Heated Slug Shot
+Checkmate
+Double Check
+Heated Clean Shot
+Heated Split Shot
+Heated Slug Shot
+Heated Clean Shot
+Drill
+Hypercharge
+Blazing Shot
+Checkmate
+Blazing Shot
+Double Check
+Blazing Shot
+Double Check
+Blazing Shot
+Checkmate
+Blazing Shot
+Double Check
+Heated Split Shot
+Checkmate
+Heated Slug Shot
+Heated Clean Shot
+Air Anchor
+Heated Split Shot
+Barrel Stabilizer
+Chain Saw
+Automaton Queen
+Heated Slug Shot
+Excavator
+Wildfire
+Hypercharge
+Blazing Shot
+Double Check
+Blazing Shot
+Checkmate
+Blazing Shot
+Double Check
+Blazing Shot
+Checkmate
+Blazing Shot
+Double Check
+Full Metal Field
+Reassemble
+Checkmate
+Drill
+Drill
+Heated Clean Shot
+Heated Split Shot
+Checkmate
+Double Check
+Heated Slug Shot
+Heated Clean Shot
+Heated Split Shot
+Air Anchor
+Reassemble
+Drill
+Hypercharge
+Blazing Shot
+Checkmate
+Blazing Shot
+Double Check
+Blazing Shot
+Double Check
+Blazing Shot
+Checkmate
+Blazing Shot
+Double Check
+Heated Slug Shot
+Checkmate
+Heated Clean Shot
+Heated Split Shot
+Heated Slug Shot
+Drill
+Tactician
+Chain Saw
+Heated Clean Shot
+Automaton Queen
+Excavator
+Heated Split Shot
+Heated Slug Shot
+Checkmate
+Double Check
+Heated Clean Shot
+Air Anchor
+Drill
+Heated Split Shot
+Heated Slug Shot
+Heated Clean Shot
+Hypercharge
+Blazing Shot
+Checkmate
+Blazing Shot
+Double Check
+Blazing Shot
+Double Check
+Blazing Shot
+Checkmate
+Blazing Shot
+Double Check
+Heated Split Shot
+Checkmate
+Drill
+Heated Slug Shot
+Heated Clean Shot
+Heated Split Shot
+Heated Slug Shot
+Heated Clean Shot
+Heated Split Shot
+Air Anchor
+Automaton Queen
+Heated Slug Shot
+Barrel Stabilizer
+Chain Saw
+Double Check
+Heated Clean Shot
+Checkmate
+Excavator
+Wildfire
+Hypercharge
+Blazing Shot
+Dismantle
+Blazing Shot
+Double Check
+Blazing Shot
+Checkmate
+Blazing Shot
+Double Check
+Blazing Shot
+Reassemble
+Drill
+Checkmate
+Double Check
+Full Metal Field
+Checkmate
+Drill
+Hypercharge
+Blazing Shot
+Blazing Shot
+Double Check
+Blazing Shot
+Checkmate
+Blazing Shot
+Double Check
+Blazing Shot
+Checkmate
+Heated Split Shot
+Double Check
+Checkmate
+Heated Slug Shot
+Reassemble
+Air Anchor
+Drill
+Heated Clean Shot
+Heated Split Shot
+Heated Slug Shot
+Heated Clean Shot
+Heated Split Shot
+Heated Slug Shot
+Heated Clean Shot
+Checkmate
+Double Check
+Drill
+Automaton Queen
+Chain Saw
+Excavator
+Tactician
+Hypercharge
+Blazing Shot
+Blazing Shot
+Double Check
+Blazing Shot
+Checkmate
+Blazing Shot
+Double Check
+Blazing Shot
+Checkmate
+Heated Split Shot
+Double Check
+Checkmate
+Air Anchor
+Drill
+Heated Slug Shot
+Heated Clean Shot
+Heated Split Shot
+Heated Slug Shot
+Heated Clean Shot
+Heated Split Shot
+Heated Slug Shot
+Drill
+Heated Clean Shot
+Checkmate
+Double Check
+Heated Split Shot
+Heated Slug Shot
+Heated Clean Shot
+Heated Split Shot
+Heated Slug Shot
+Medicated
+Automaton Queen
+Air Anchor
+Heated Clean Shot
+Barrel Stabilizer
+Chain Saw
+Heated Split Shot
+Excavator
+Wildfire
+Hypercharge
+Blazing Shot
+Double Check
+Blazing Shot
+Checkmate
+Blazing Shot
+Double Check
+Blazing Shot
+Checkmate
+Blazing Shot
+Reassemble
+Drill
+Checkmate
+Double Check
+Full Metal Field
+Reassemble
+Automaton Queen
+Drill
+Hypercharge
+Blazing Shot
+Double Check
+Blazing Shot
+Checkmate
+Blazing Shot
+Double Check
+Blazing Shot
+Checkmate
+Blazing Shot
+Double Check
+Heated Slug Shot
+Checkmate
+Heated Clean Shot
+Air Anchor
+Drill
+Heated Split Shot
+Checkmate
+Double Check
+Heated Slug Shot
+Tactician
+Hypercharge
+Blazing Shot
+Blazing Shot
+Double Check
+Blazing Shot
+Checkmate
+Blazing Shot
+Double Check
+Blazing Shot
+Checkmate
+Heated Clean Shot
+Heated Split Shot
+Checkmate
+Double Check
+Drill
+Chain Saw
+Excavator
+Heated Slug Shot
+Heated Clean Shot
+Heated Split Shot
+Heated Slug Shot
+Automaton Queen
+Air Anchor
+Drill
+Heated Clean Shot
+Heated Split Shot
+Heated Slug Shot
+Checkmate
+Double Check
+Heated Clean Shot
+Heated Split Shot
+Heated Slug Shot
+Heated Clean Shot
+Drill
+Heated Split Shot
+Heated Slug Shot
+Heated Clean Shot
+Heated Split Shot
+Heated Slug Shot
+Heated Clean Shot
+Air Anchor
+Checkmate
+Double Check
+Heated Split Shot
+Barrel Stabilizer
+Automaton Queen
+Chain Saw
+Reassemble
+Excavator
+Hypercharge
+Blazing Shot
+Wildfire
+Blazing Shot
+Double Check
+Blazing Shot
+Checkmate
+Blazing Shot
+Double Check
+Blazing Shot
+Reassemble
+Drill
+Checkmate
+Double Check
+Full Metal Field
+Checkmate
+Drill
+Hypercharge
+Blazing Shot
+Blazing Shot
+Double Check
+Blazing Shot
+Checkmate
+Blazing Shot
+Double Check
+Blazing Shot
+Checkmate
+Heated Slug Shot
+Double Check
+Hypercharge
+Blazing Shot
+Checkmate
+Blazing Shot
+Double Check
+Blazing Shot
+Checkmate
+Blazing Shot
+Double Check
+Blazing Shot

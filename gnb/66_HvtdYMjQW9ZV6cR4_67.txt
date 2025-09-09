@@ -1,0 +1,471 @@
+Trajectory
+Keen Edge
+Bloodfest
+Burst Strike
+No Mercy
+Hypervelocity
+Sonic Break
+Bow Shock
+Gnashing Fang
+Jugular Rip
+Great Nebula
+Double Down
+Blasting Zone
+Heart of Corundum
+Savage Claw
+Abdomen Tear
+Wicked Talon
+Eye Gouge
+Reign of Beasts
+Aurora
+Noble Blood
+Aurora
+Lion Heart
+Royal Guard
+Brutal Shell
+Solid Barrel
+Keen Edge
+Heart of Light
+Brutal Shell
+Solid Barrel
+Gnashing Fang
+Jugular Rip
+Savage Claw
+Blasting Zone
+Abdomen Tear
+Wicked Talon
+Eye Gouge
+Keen Edge
+Brutal Shell
+Solid Barrel
+Keen Edge
+Brutal Shell
+Solid Barrel
+Keen Edge
+Brutal Shell
+No Mercy
+Sonic Break
+Bow Shock
+Heart of Corundum
+Gnashing Fang
+Jugular Rip
+Double Down
+Blasting Zone
+Savage Claw
+Abdomen Tear
+Wicked Talon
+Eye Gouge
+Solid Barrel
+Burst Strike
+Hypervelocity
+Trajectory
+Burst Strike
+Hypervelocity
+Keen Edge
+Provoke
+Brutal Shell
+Solid Barrel
+Keen Edge
+Brutal Shell
+Gnashing Fang
+Jugular Rip
+Rampart
+Savage Claw
+Blasting Zone
+Abdomen Tear
+Wicked Talon
+Heart of Corundum
+Eye Gouge
+Solid Barrel
+Camouflage
+Keen Edge
+Brutal Shell
+Solid Barrel
+Keen Edge
+Brutal Shell
+Medicated
+Burst Strike
+Hypervelocity
+Aurora
+Burst Strike
+No Mercy
+Hypervelocity
+Sonic Break
+Bow Shock
+Bloodfest
+Gnashing Fang
+Jugular Rip
+Heart of Corundum
+Double Down
+Blasting Zone
+Savage Claw
+Abdomen Tear
+Wicked Talon
+Eye Gouge
+Reign of Beasts
+Arm's Length
+Noble Blood
+Aurora
+Lion Heart
+Solid Barrel
+Burst Strike
+Hypervelocity
+Keen Edge
+Provoke
+Brutal Shell
+Solid Barrel
+Gnashing Fang
+Jugular Rip
+Savage Claw
+Blasting Zone
+Abdomen Tear
+Wicked Talon
+Heart of Corundum
+Eye Gouge
+Keen Edge
+Brutal Shell
+Solid Barrel
+Keen Edge
+Brutal Shell
+Solid Barrel
+Keen Edge
+Brutal Shell
+No Mercy
+Sonic Break
+Bow Shock
+Gnashing Fang
+Jugular Rip
+Double Down
+Blasting Zone
+Heart of Light
+Savage Claw
+Abdomen Tear
+Heart of Corundum
+Wicked Talon
+Eye Gouge
+Solid Barrel
+Burst Strike
+Hypervelocity
+Burst Strike
+Hypervelocity
+Keen Edge
+Provoke
+Brutal Shell
+Solid Barrel
+Reprisal
+Keen Edge
+Brutal Shell
+Gnashing Fang
+Jugular Rip
+Savage Claw
+Blasting Zone
+Abdomen Tear
+Wicked Talon
+Eye Gouge
+Solid Barrel
+Keen Edge
+Brutal Shell
+Solid Barrel
+Shield Wall
+Keen Edge
+Heart of Corundum
+Brutal Shell
+Burst Strike
+Hypervelocity
+Aurora
+Burst Strike
+No Mercy
+Hypervelocity
+Sonic Break
+Bow Shock
+Bloodfest
+Gnashing Fang
+Jugular Rip
+Double Down
+Blasting Zone
+Savage Claw
+Abdomen Tear
+Wicked Talon
+Eye Gouge
+Reign of Beasts
+Noble Blood
+Lion Heart
+Great Nebula
+Solid Barrel
+Keen Edge
+Brutal Shell
+Solid Barrel
+Keen Edge
+Gnashing Fang
+Jugular Rip
+Aurora
+Savage Claw
+Blasting Zone
+Abdomen Tear
+Wicked Talon
+Heart of Corundum
+Eye Gouge
+Brutal Shell
+Solid Barrel
+Keen Edge
+Brutal Shell
+Burst Strike
+Hypervelocity
+Solid Barrel
+Keen Edge
+Brutal Shell
+No Mercy
+Camouflage
+Sonic Break
+Bow Shock
+Rampart
+Gnashing Fang
+Jugular Rip
+Double Down
+Blasting Zone
+Heart of Corundum
+Savage Claw
+Abdomen Tear
+Wicked Talon
+Eye Gouge
+Solid Barrel
+Burst Strike
+Hypervelocity
+Burst Strike
+Hypervelocity
+Keen Edge
+Brutal Shell
+Solid Barrel
+Keen Edge
+Superbolide
+Brutal Shell
+Heart of Corundum
+Gnashing Fang
+Jugular Rip
+Savage Claw
+Blasting Zone
+Abdomen Tear
+Wicked Talon
+Eye Gouge
+Solid Barrel
+Keen Edge
+Brutal Shell
+Solid Barrel
+Keen Edge
+Brutal Shell
+Solid Barrel
+Burst Strike
+No Mercy
+Hypervelocity
+Sonic Break
+Bow Shock
+Gnashing Fang
+Jugular Rip
+Double Down
+Bloodfest
+Blasting Zone
+Savage Claw
+Abdomen Tear
+Aurora
+Wicked Talon
+Eye Gouge
+Reign of Beasts
+Aurora
+Noble Blood
+Lion Heart
+Keen Edge
+Brutal Shell
+Burst Strike
+Hypervelocity
+Heart of Corundum
+Solid Barrel
+Gnashing Fang
+Jugular Rip
+Savage Claw
+Abdomen Tear
+Blasting Zone
+Wicked Talon
+Eye Gouge
+Keen Edge
+Brutal Shell
+Rampart
+Camouflage
+Solid Barrel
+Keen Edge
+Heart of Light
+Brutal Shell
+Reprisal
+Burst Strike
+Hypervelocity
+Solid Barrel
+Heart of Corundum
+Keen Edge
+No Mercy
+Sonic Break
+Bow Shock
+Gnashing Fang
+Jugular Rip
+Double Down
+Blasting Zone
+Savage Claw
+Abdomen Tear
+Wicked Talon
+Eye Gouge
+Burst Strike
+Hypervelocity
+Brutal Shell
+Aurora
+Solid Barrel
+Great Nebula
+Keen Edge
+Brutal Shell
+Solid Barrel
+Keen Edge
+Brutal Shell
+Gnashing Fang
+Jugular Rip
+Savage Claw
+Abdomen Tear
+Blasting Zone
+Wicked Talon
+Eye Gouge
+Solid Barrel
+Keen Edge
+Brutal Shell
+Solid Barrel
+Keen Edge
+Brutal Shell
+Burst Strike
+Hypervelocity
+Burst Strike
+No Mercy
+Hypervelocity
+Sonic Break
+Bow Shock
+Heart of Corundum
+Gnashing Fang
+Jugular Rip
+Savage Claw
+Bloodfest
+Abdomen Tear
+Double Down
+Blasting Zone
+Wicked Talon
+Eye Gouge
+Reign of Beasts
+Aurora
+Rampart
+Noble Blood
+Camouflage
+Lion Heart
+Solid Barrel
+Burst Strike
+Hypervelocity
+Keen Edge
+Brutal Shell
+Trajectory
+Solid Barrel
+Gnashing Fang
+Jugular Rip
+Heart of Light
+Savage Claw
+Abdomen Tear
+Reprisal
+Wicked Talon
+Blasting Zone
+Eye Gouge
+Keen Edge
+Brutal Shell
+Solid Barrel
+Heart of Corundum
+Keen Edge
+Brutal Shell
+Burst Strike
+Hypervelocity
+Shirk
+Solid Barrel
+Keen Edge
+No Mercy
+Sonic Break
+Bow Shock
+Gnashing Fang
+Jugular Rip
+Savage Claw
+Abdomen Tear
+Double Down
+Blasting Zone
+Wicked Talon
+Eye Gouge
+Heart of Corundum
+Burst Strike
+Hypervelocity
+Brutal Shell
+Solid Barrel
+Keen Edge
+Brutal Shell
+Aurora
+Solid Barrel
+Keen Edge
+Brutal Shell
+Gnashing Fang
+Provoke
+Jugular Rip
+Savage Claw
+Abdomen Tear
+Wicked Talon
+Eye Gouge
+Blasting Zone
+Solid Barrel
+Keen Edge
+Brutal Shell
+Solid Barrel
+Keen Edge
+Brutal Shell
+Medicated
+Burst Strike
+Hypervelocity
+Heart of Corundum
+Burst Strike
+No Mercy
+Hypervelocity
+Sonic Break
+Bow Shock
+Gnashing Fang
+Jugular Rip
+Savage Claw
+Abdomen Tear
+Bloodfest
+Wicked Talon
+Eye Gouge
+Blasting Zone
+Double Down
+Reign of Beasts
+Noble Blood
+Arm's Length
+Lion Heart
+Aurora
+Solid Barrel
+Burst Strike
+Hypervelocity
+Heart of Corundum
+Keen Edge
+Sprint
+Brutal Shell
+Solid Barrel
+Gnashing Fang
+Jugular Rip
+Great Nebula
+Savage Claw
+Provoke
+Abdomen Tear
+Wicked Talon
+Eye Gouge
+Blasting Zone
+Burst Strike
+Hypervelocity
+Keen Edge
+Brutal Shell
+Solid Barrel
+Burst Strike
+Hypervelocity
+Trajectory

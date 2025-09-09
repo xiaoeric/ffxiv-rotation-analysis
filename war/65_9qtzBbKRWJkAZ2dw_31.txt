@@ -1,0 +1,547 @@
+Tomahawk
+Infuriate
+Heavy Swing
+Upheaval
+Medicated
+Maim
+Storm's Eye
+Inner Release
+Onslaught
+Primal Rend
+Onslaught
+Inner Chaos
+Reprisal
+Onslaught
+Fell Cleave
+Fell Cleave
+Fell Cleave
+Infuriate
+Primal Wrath
+Primal Ruination
+Holmgang
+Inner Chaos
+Heavy Swing
+Maim
+Storm's Eye
+Upheaval
+Heavy Swing
+Rampart
+Thrill of Battle
+Bloodwhetting
+Equilibrium
+Sprint
+Inner Release
+Fell Cleave
+Upheaval
+Reprisal
+Fell Cleave
+Onslaught
+Fell Cleave
+Infuriate
+Primal Wrath
+Inner Chaos
+Heavy Swing
+Maim
+Storm's Eye
+Onslaught
+Primal Rend
+Primal Ruination
+Fell Cleave
+Infuriate
+Inner Chaos
+Heavy Swing
+Release Defiance
+Maim
+Upheaval
+Storm's Eye
+Heavy Swing
+Shake It Off
+Maim
+Damnation
+Storm's Path
+Heavy Swing
+Maim
+Thrill of Battle
+Rampart
+Storm's Path
+Inner Release
+Fell Cleave
+Equilibrium
+Fell Cleave
+Onslaught
+Fell Cleave
+Primal Wrath
+Fell Cleave
+Infuriate
+Bloodwhetting
+Inner Chaos
+Upheaval
+Onslaught
+Heavy Swing
+Primal Rend
+Maim
+Storm's Eye
+Heavy Swing
+Maim
+Storm's Path
+Onslaught
+Primal Ruination
+Fell Cleave
+Infuriate
+Inner Chaos
+Defiance
+Heavy Swing
+Upheaval
+Maim
+Storm's Eye
+Provoke
+Bloodwhetting
+Heavy Swing
+Fell Cleave
+Maim
+Reprisal
+Storm's Eye
+Onslaught
+Inner Release
+Primal Rend
+Primal Ruination
+Fell Cleave
+Sprint
+Nascent Flash
+Shake It Off
+Infuriate
+Onslaught
+Inner Chaos
+Upheaval
+Heavy Swing
+Maim
+Bloodwhetting
+Damnation
+Storm's Eye
+Heavy Swing
+Maim
+Rampart
+Storm's Path
+Inner Release
+Fell Cleave
+Fell Cleave
+Fell Cleave
+Onslaught
+Fell Cleave
+Primal Wrath
+Primal Rend
+Heavy Swing
+Upheaval
+Thrill of Battle
+Maim
+Primal Ruination
+Storm's Eye
+Infuriate
+Inner Chaos
+Heavy Swing
+Reprisal
+Maim
+Storm's Path
+Heavy Swing
+Maim
+Storm's Eye
+Heavy Swing
+Sprint
+Inner Release
+Medicated
+Fell Cleave
+Upheaval
+Onslaught
+Fell Cleave
+Onslaught
+Fell Cleave
+Primal Wrath
+Fell Cleave
+Infuriate
+Shake It Off
+Inner Chaos
+Infuriate
+Primal Rend
+Primal Ruination
+Reprisal
+Onslaught
+Inner Chaos
+Fell Cleave
+Heavy Swing
+Maim
+Storm's Eye
+Upheaval
+Inner Release
+Primal Rend
+Primal Ruination
+Sprint
+Fell Cleave
+Fell Cleave
+Fell Cleave
+Infuriate
+Primal Wrath
+Inner Chaos
+Heavy Swing
+Maim
+Storm's Eye
+Heavy Swing
+Maim
+Storm's Path
+Upheaval
+Heavy Swing
+Maim
+Storm's Eye
+Inner Release
+Fell Cleave
+Upheaval
+Onslaught
+Fell Cleave
+Reprisal
+Fell Cleave
+Shake It Off
+Primal Rend
+Fell Cleave
+Infuriate
+Primal Wrath
+Inner Chaos
+Primal Ruination
+Infuriate
+Inner Chaos
+Onslaught
+Heavy Swing
+Maim
+Storm's Eye
+Heavy Swing
+Maim
+Upheaval
+Storm's Path
+Heavy Swing
+Maim
+Fell Cleave
+Storm's Eye
+Heavy Swing
+Maim
+Onslaught
+Storm's Path
+Heavy Swing
+Inner Release
+Fell Cleave
+Fell Cleave
+Fell Cleave
+Upheaval
+Reprisal
+Primal Rend
+Primal Wrath
+Primal Ruination
+Onslaught
+Fell Cleave
+Rampart
+Maim
+Damnation
+Fell Cleave
+Thrill of Battle
+Storm's Path
+Bloodwhetting
+Heavy Swing
+Maim
+Storm's Path
+Fell Cleave
+Infuriate
+Inner Chaos
+Infuriate
+Inner Chaos
+Upheaval
+Heavy Swing
+Maim
+Storm's Eye
+Onslaught
+Heavy Swing
+Maim
+Storm's Path
+Fell Cleave
+Heavy Swing
+Inner Release
+Fell Cleave
+Fell Cleave
+Fell Cleave
+Sprint
+Maim
+Primal Wrath
+Upheaval
+Storm's Eye
+Heavy Swing
+Maim
+Holmgang
+Storm's Path
+Onslaught
+Fell Cleave
+Primal Rend
+Shake It Off
+Primal Ruination
+Equilibrium
+Reprisal
+Heavy Swing
+Infuriate
+Onslaught
+Inner Chaos
+Maim
+Storm's Path
+Onslaught
+Heavy Swing
+Upheaval
+Maim
+Storm's Eye
+Heavy Swing
+Provoke
+Maim
+Storm's Path
+Heavy Swing
+Inner Release
+Fell Cleave
+Fell Cleave
+Fell Cleave
+Fell Cleave
+Upheaval
+Maim
+Bloodwhetting
+Infuriate
+Inner Chaos
+Storm's Eye
+Heavy Swing
+Primal Wrath
+Fell Cleave
+Maim
+Primal Rend
+Storm's Path
+Heavy Swing
+Sprint
+Maim
+Storm's Path
+Heavy Swing
+Upheaval
+Maim
+Medicated
+Primal Ruination
+Onslaught
+Fell Cleave
+Storm's Eye
+Infuriate
+Inner Chaos
+Heavy Swing
+Maim
+Reprisal
+Storm's Path
+Inner Release
+Nascent Flash
+Primal Rend
+Primal Ruination
+Onslaught
+Fell Cleave
+Fell Cleave
+Upheaval
+Fell Cleave
+Primal Wrath
+Fell Cleave
+Infuriate
+Onslaught
+Inner Chaos
+Shake It Off
+Heavy Swing
+Maim
+Storm's Eye
+Heavy Swing
+Maim
+Sprint
+Damnation
+Thrill of Battle
+Rampart
+Inner Release
+Primal Rend
+Bloodwhetting
+Primal Ruination
+Upheaval
+Reprisal
+Fell Cleave
+Equilibrium
+Onslaught
+Fell Cleave
+Onslaught
+Fell Cleave
+Infuriate
+Primal Wrath
+Inner Chaos
+Heavy Swing
+Heavy Swing
+Provoke
+Maim
+Reprisal
+Storm's Eye
+Upheaval
+Onslaught
+Fell Cleave
+Inner Release
+Infuriate
+Inner Chaos
+Onslaught
+Fell Cleave
+Rampart
+Damnation
+Fell Cleave
+Nascent Flash
+Onslaught
+Fell Cleave
+Infuriate
+Primal Wrath
+Primal Rend
+Primal Ruination
+Sprint
+Inner Chaos
+Shake It Off
+Heavy Swing
+Maim
+Storm's Eye
+Heavy Swing
+Upheaval
+Maim
+Storm's Path
+Fell Cleave
+Infuriate
+Inner Chaos
+Heavy Swing
+Maim
+Storm's Eye
+Nascent Flash
+Heavy Swing
+Holmgang
+Maim
+Storm's Path
+Equilibrium
+Fell Cleave
+Provoke
+Heavy Swing
+Upheaval
+Maim
+Inner Release
+Primal Rend
+Fell Cleave
+Onslaught
+Fell Cleave
+Reprisal
+Fell Cleave
+Primal Wrath
+Primal Ruination
+Storm's Path
+Infuriate
+Inner Chaos
+Heavy Swing
+Maim
+Storm's Eye
+Heavy Swing
+Upheaval
+Maim
+Storm's Path
+Heavy Swing
+Onslaught
+Fell Cleave
+Maim
+Storm's Path
+Heavy Swing
+Maim
+Storm's Eye
+Fell Cleave
+Infuriate
+Inner Chaos
+Heavy Swing
+Upheaval
+Maim
+Bloodwhetting
+Inner Release
+Primal Rend
+Onslaught
+Fell Cleave
+Onslaught
+Fell Cleave
+Sprint
+Fell Cleave
+Primal Wrath
+Shake It Off
+Primal Ruination
+Reprisal
+Fell Cleave
+Storm's Path
+Heavy Swing
+Maim
+Storm's Path
+Fell Cleave
+Upheaval
+Heavy Swing
+Maim
+Storm's Eye
+Infuriate
+Inner Chaos
+Heavy Swing
+Rampart
+Damnation
+Maim
+Thrill of Battle
+Bloodwhetting
+Storm's Path
+Fell Cleave
+Equilibrium
+Heavy Swing
+Provoke
+Maim
+Storm's Path
+Heavy Swing
+Upheaval
+Maim
+Inner Release
+Fell Cleave
+Fell Cleave
+Fell Cleave
+Primal Wrath
+Storm's Eye
+Heavy Swing
+Infuriate
+Inner Chaos
+Maim
+Storm's Path
+Onslaught
+Fell Cleave
+Heavy Swing
+Primal Rend
+Upheaval
+Maim
+Storm's Path
+Bloodwhetting
+Heavy Swing
+Sprint
+Maim
+Storm's Path
+Heavy Swing
+Medicated
+Primal Ruination
+Shake It Off
+Reprisal
+Fell Cleave
+Infuriate
+Inner Chaos
+Onslaught
+Maim
+Storm's Path
+Onslaught
+Fell Cleave
+Upheaval
+Onslaught
+Heavy Swing
+Inner Release
+Primal Rend
+Primal Ruination
+Fell Cleave
+Fell Cleave
+Fell Cleave
+Primal Wrath
+Infuriate
+Inner Chaos
+Maim
+Storm's Path

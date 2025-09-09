@@ -1,0 +1,170 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 600px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+             #config {
+                 float: left;
+                 width: 400px;
+                 height: 600px;
+             }
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+            <div id="config"></div>
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "pink", "id": "Air Anchor", "label": "Air Anchor", "shape": "dot", "title": "before (2.41)\n    - Heated Clean Shot: 0.15 (34)\n- Checkmate: 0.12 (27)\n- Double Check: 0.11 (25)\n    after (2.32)\n    - Drill: 0.27 (61)\n- Double Check: 0.14 (31)\n- Automaton Queen: 0.1 (23)", "value": 230}, {"color": "pink", "id": "Drill", "label": "Drill", "shape": "dot", "title": "before (2.21)\n    - Checkmate: 0.19 (85)\n- Reassemble: 0.17 (76)\n- Double Check: 0.14 (64)\n    after (2.43)\n    - Heated Split Shot: 0.16 (73)\n- Checkmate: 0.14 (63)\n- Double Check: 0.12 (56)", "value": 462}, {"color": "pink", "id": "Reassemble", "label": "Reassemble", "shape": "dot", "title": "before (2.56)\n    - Heated Clean Shot: 0.11 (21)\n- Heated Slug Shot: 0.11 (20)\n- Blazing Shot: 0.1 (19)\n    after (1.52)\n    - Drill: 0.41 (76)\n- Chain/Excavator: 0.32 (60)\n- Air Anchor: 0.12 (23)", "value": 187}, {"color": "pink", "id": "Chain/Excavator", "label": "Chain/Excavator", "shape": "dot", "title": "before (2.3)\n    - Reassemble: 0.22 (60)\n- Checkmate: 0.15 (42)\n- Double Check: 0.15 (41)\n    after (2.46)\n    - Automaton Queen: 0.2 (54)\n- Checkmate: 0.15 (41)\n- Double Check: 0.13 (35)", "value": 317}, {"color": "pink", "id": "Checkmate", "label": "Checkmate", "shape": "dot", "title": "before (1.74)\n    - Blazing Shot: 0.53 (497)\n- Double Check: 0.1 (95)\n- Drill: 0.07 (63)\n    after (1.99)\n    - Blazing Shot: 0.42 (392)\n- Double Check: 0.12 (111)\n- Drill: 0.09 (85)", "value": 931}, {"color": "pink", "id": "Double Check", "label": "Double Check", "shape": "dot", "title": "before (1.67)\n    - Blazing Shot: 0.56 (517)\n- Checkmate: 0.12 (111)\n- Drill: 0.06 (56)\n    after (1.95)\n    - Blazing Shot: 0.46 (428)\n- Checkmate: 0.1 (95)\n- Drill: 0.07 (64)", "value": 931}, {"color": "#97c2fc", "id": "Scattergun", "label": "Scattergun", "shape": "dot", "title": "before (2.28)\n    - Double Check: 0.22 (15)\n- Checkmate: 0.18 (12)\n- Bioblaster: 0.12 (8)\n    after (2.46)\n    - Double Check: 0.16 (11)\n- Bioblaster: 0.12 (8)\n- Air Anchor: 0.12 (8)", "value": 135}, {"color": "pink", "id": "Barrel/Field", "label": "Barrel/Field", "shape": "dot", "title": "before (2.39)\n    - Drill: 0.24 (41)\n- Double Check: 0.21 (36)\n- Checkmate: 0.09 (16)\n    after (2.38)\n    - Double Check: 0.19 (32)\n- Checkmate: 0.18 (31)\n- Chain/Excavator: 0.18 (31)", "value": 178}, {"color": "pink", "id": "Heated Split Shot", "label": "Heated Split Shot", "shape": "dot", "title": "before (1.82)\n    - Heated Clean Shot: 0.45 (225)\n- Drill: 0.15 (73)\n- Double Check: 0.12 (61)\n    after (1.7)\n    - Heated Slug Shot: 0.55 (275)\n- Checkmate: 0.12 (62)\n- Double Check: 0.08 (38)", "value": 503}, {"color": "#97c2fc", "id": "Peloton", "label": "Peloton", "shape": "dot", "title": "before (2.11)\n    - Heated Split Shot: 0.29 (9)\n- Scattergun: 0.16 (5)\n- Double Check: 0.1 (3)\n    after (2.05)\n    - Air Anchor: 0.27 (9)\n- Drill: 0.24 (8)\n- Scattergun: 0.09 (3)", "value": 36}, {"color": "pink", "id": "Hypercharge", "label": "Hypercharge", "shape": "dot", "title": "before (2.52)\n    - Drill: 0.18 (46)\n- Checkmate: 0.14 (36)\n- Heated Split Shot: 0.09 (22)\n    after (0.7)\n    - Blazing Shot: 0.8 (202)\n- Wildfire: 0.09 (24)\n- Auto Crossbow: 0.07 (18)", "value": 254}, {"color": "#97c2fc", "id": "Auto Crossbow", "label": "Auto Crossbow", "shape": "dot", "title": "before (1.62)\n    - Hypercharge: 0.37 (18)\n- Double Check: 0.24 (12)\n- Checkmate: 0.2 (10)\n    after (1.99)\n    - Double Check: 0.33 (16)\n- Checkmate: 0.2 (10)\n- Scattergun: 0.12 (6)", "value": 96}, {"color": "pink", "id": "Automaton Queen", "label": "Automaton Queen", "shape": "dot", "title": "before (2.28)\n    - Chain/Excavator: 0.27 (54)\n- Heated Clean Shot: 0.22 (43)\n- Air Anchor: 0.12 (23)\n    after (2.57)\n    - Drill: 0.15 (29)\n- Chain/Excavator: 0.14 (28)\n- Heated Split Shot: 0.14 (27)", "value": 198}, {"color": "pink", "id": "Wildfire", "label": "Wildfire", "shape": "dot", "title": "before (2.13)\n    - Hypercharge: 0.29 (24)\n- Chain/Excavator: 0.2 (16)\n- Double Check: 0.12 (10)\n    after (1.59)\n    - Blazing Shot: 0.41 (34)\n- Hypercharge: 0.23 (19)\n- Barrel/Field: 0.15 (12)", "value": 82}, {"color": "pink", "id": "Blazing Shot", "label": "Blazing Shot", "shape": "dot", "title": "before (1.2)\n    - Double Check: 0.39 (428)\n- Checkmate: 0.36 (392)\n- Hypercharge: 0.18 (202)\n    after (0.91)\n    - Double Check: 0.47 (517)\n- Checkmate: 0.46 (497)\n- Reassemble: 0.02 (19)", "value": 1159}, {"color": "pink", "id": "Heated Slug Shot", "label": "Heated Slug Shot", "shape": "dot", "title": "before (1.53)\n    - Heated Split Shot: 0.57 (275)\n- Checkmate: 0.13 (62)\n- Double Check: 0.11 (55)\n    after (1.64)\n    - Heated Clean Shot: 0.55 (266)\n- Checkmate: 0.1 (46)\n- Double Check: 0.07 (35)", "value": 484}, {"color": "pink", "id": "Heated Clean Shot", "label": "Heated Clean Shot", "shape": "dot", "title": "before (1.53)\n    - Heated Slug Shot: 0.56 (266)\n- Checkmate: 0.11 (54)\n- Double Check: 0.1 (48)\n    after (1.9)\n    - Heated Split Shot: 0.47 (225)\n- Automaton Queen: 0.09 (43)\n- Drill: 0.08 (38)", "value": 477}, {"color": "#97c2fc", "id": "Dismantle", "label": "Dismantle", "shape": "dot", "title": "before (2.14)\n    - Heated Clean Shot: 0.2 (7)\n- Heated Split Shot: 0.14 (5)\n- Blazing Shot: 0.14 (5)\n    after (2.2)\n    - Heated Clean Shot: 0.23 (8)\n- Blazing Shot: 0.14 (5)\n- Heated Split Shot: 0.14 (5)", "value": 35}, {"color": "#97c2fc", "id": "Tactician", "label": "Tactician", "shape": "dot", "title": "before (2.21)\n    - Heated Split Shot: 0.19 (10)\n- Heated Clean Shot: 0.19 (10)\n- Drill: 0.15 (8)\n    after (2.58)\n    - Heated Split Shot: 0.15 (8)\n- Heated Slug Shot: 0.15 (8)\n- Chain/Excavator: 0.09 (5)", "value": 53}, {"color": "#97c2fc", "id": "Queen Overdrive", "label": "Queen Overdrive", "shape": "dot", "title": "before (1.27)\n    - Blazing Shot: 0.43 (3)\n- Chain/Excavator: 0.29 (2)\n- Auto Crossbow: 0.14 (1)\n    after (1.47)\n    - Blazing Shot: 0.43 (3)\n- Heated Clean Shot: 0.14 (1)\n- Auto Crossbow: 0.14 (1)", "value": 7}, {"color": "#97c2fc", "id": "Bioblaster", "label": "Bioblaster", "shape": "dot", "title": "before (1.7)\n    - Scattergun: 0.4 (8)\n- Checkmate: 0.15 (3)\n- Air Anchor: 0.15 (3)\n    after (1.53)\n    - Scattergun: 0.4 (8)\n- Checkmate: 0.25 (5)\n- Hypercharge: 0.15 (3)", "value": 20}, {"color": "#97c2fc", "id": "Second Wind", "label": "Second Wind", "shape": "dot", "title": "before (2.29)\n    - Double Check: 0.16 (3)\n- Heated Clean Shot: 0.16 (3)\n- Scattergun: 0.11 (2)\n    after (1.93)\n    - Heated Split Shot: 0.21 (4)\n- Heated Clean Shot: 0.21 (4)\n- Blazing Shot: 0.16 (3)", "value": 19}, {"color": "#97c2fc", "id": "Arm\u0027s Length", "label": "Arm\u0027s Length", "shape": "dot", "title": "before (1.05)\n    - Blazing Shot: 0.4 (2)\n- Heated Split Shot: 0.4 (2)\n- Chain/Excavator: 0.2 (1)\n    after (1.33)\n    - Heated Slug Shot: 0.4 (2)\n- Blazing Shot: 0.2 (1)\n- Automaton Queen: 0.2 (1)", "value": 5}, {"color": "#97c2fc", "id": "Leg Graze", "label": "Leg Graze", "shape": "dot", "title": "before (0.67)\n    - Barrel/Field: 0.6 (3)\n- Chain/Excavator: 0.4 (2)\n    after (0.67)\n    - Wildfire: 0.6 (3)\n- Hypercharge: 0.4 (2)", "value": 5}, {"color": "#97c2fc", "id": "Foot Graze", "label": "Foot Graze", "shape": "dot", "title": "before (0.0)\n    - Barrel/Field: 1.0 (1)\n    after (0.0)\n    - Wildfire: 1.0 (1)", "value": 1}, {"color": "#97c2fc", "id": "Head Graze", "label": "Head Graze", "shape": "dot", "title": "before (1.1)\n    - Blazing Shot: 0.33 (1)\n- Drill: 0.33 (1)\n- Bioblaster: 0.33 (1)\n    after (1.1)\n    - Blazing Shot: 0.33 (1)\n- Double Check: 0.33 (1)\n- Barrel/Field: 0.33 (1)", "value": 3}]);
+                  edges = new vis.DataSet([{"from": "Air Anchor", "to": "Drill", "width": 0.2663755458515284}, {"from": "Reassemble", "to": "Chain/Excavator", "width": 0.3225806451612903}, {"from": "Checkmate", "to": "Scattergun", "width": 0.17647058823529413}, {"from": "Double Check", "to": "Scattergun", "width": 0.22058823529411764}, {"from": "Heated Split Shot", "to": "Peloton", "width": 0.2903225806451613}, {"color": "red", "from": "Drill", "to": "Barrel/Field", "weight": 1, "width": 0.23976608187134502}, {"from": "Barrel/Field", "to": "Checkmate", "width": 0.18128654970760233}, {"from": "Hypercharge", "to": "Auto Crossbow", "width": 0.3673469387755102}, {"from": "Hypercharge", "to": "Wildfire", "width": 0.2926829268292683}, {"from": "Wildfire", "to": "Blazing Shot", "width": 0.4146341463414634}, {"color": "red", "from": "Blazing Shot", "to": "Checkmate", "weight": 1, "width": 0.4551282051282051}, {"color": "red", "from": "Blazing Shot", "to": "Double Check", "weight": 1, "width": 0.4734432234432234}, {"from": "Heated Clean Shot", "to": "Heated Split Shot", "width": 0.47368421052631576}, {"color": "red", "from": "Heated Slug Shot", "to": "Heated Clean Shot", "weight": 1, "width": 0.5507246376811594}, {"from": "Heated Split Shot", "to": "Heated Slug Shot", "width": 0.547808764940239}, {"from": "Drill", "to": "Hypercharge", "width": 0.18110236220472442}, {"color": "red", "from": "Hypercharge", "to": "Blazing Shot", "weight": 1, "width": 0.7984189723320159}, {"from": "Dismantle", "to": "Heated Clean Shot", "width": 0.22857142857142856}, {"from": "Heated Clean Shot", "to": "Automaton Queen", "width": 0.21717171717171718}, {"color": "red", "from": "Checkmate", "to": "Drill", "weight": 1, "width": 0.18973214285714285}, {"color": "red", "from": "Chain/Excavator", "to": "Automaton Queen", "weight": 1, "width": 0.19636363636363635}, {"from": "Chain/Excavator", "to": "Queen Overdrive", "width": 0.2857142857142857}, {"from": "Peloton", "to": "Air Anchor", "width": 0.2727272727272727}, {"from": "Auto Crossbow", "to": "Checkmate", "width": 0.20408163265306123}, {"from": "Auto Crossbow", "to": "Double Check", "width": 0.32653061224489793}, {"from": "Peloton", "to": "Drill", "width": 0.24242424242424243}, {"color": "red", "from": "Barrel/Field", "to": "Chain/Excavator", "weight": 1, "width": 0.18128654970760233}, {"from": "Double Check", "to": "Barrel/Field", "width": 0.21052631578947367}, {"color": "red", "from": "Reassemble", "to": "Drill", "weight": 1, "width": 0.40860215053763443}, {"from": "Scattergun", "to": "Bioblaster", "width": 0.4}, {"from": "Bioblaster", "to": "Checkmate", "width": 0.25}, {"from": "Chain/Excavator", "to": "Wildfire", "width": 0.1951219512195122}, {"from": "Second Wind", "to": "Heated Split Shot", "width": 0.21052631578947367}, {"from": "Blazing Shot", "to": "Queen Overdrive", "width": 0.42857142857142855}, {"from": "Heated Split Shot", "to": "Tactician", "width": 0.18867924528301888}, {"from": "Blazing Shot", "to": "Arm\u0027s Length", "width": 0.4}, {"from": "Heated Clean Shot", "to": "Tactician", "width": 0.18867924528301888}, {"from": "Chain/Excavator", "to": "Arm\u0027s Length", "width": 0.2}, {"from": "Arm\u0027s Length", "to": "Automaton Queen", "width": 0.2}, {"from": "Barrel/Field", "to": "Leg Graze", "width": 0.6}, {"from": "Leg Graze", "to": "Wildfire", "width": 0.6}, {"from": "Heated Split Shot", "to": "Arm\u0027s Length", "width": 0.4}, {"from": "Arm\u0027s Length", "to": "Heated Slug Shot", "width": 0.4}, {"from": "Chain/Excavator", "to": "Leg Graze", "width": 0.4}, {"from": "Leg Graze", "to": "Hypercharge", "width": 0.4}, {"from": "Barrel/Field", "to": "Foot Graze", "width": 1.0}, {"from": "Foot Graze", "to": "Wildfire", "width": 1.0}, {"from": "Second Wind", "to": "Heated Clean Shot", "width": 0.21052631578947367}, {"from": "Blazing Shot", "to": "Head Graze", "width": 0.3333333333333333}, {"from": "Drill", "to": "Head Graze", "width": 0.3333333333333333}, {"from": "Head Graze", "to": "Double Check", "width": 0.3333333333333333}, {"from": "Bioblaster", "to": "Head Graze", "width": 0.3333333333333333}, {"from": "Head Graze", "to": "Barrel/Field", "width": 0.3333333333333333}, {"from": "Arm\u0027s Length", "to": "Drill", "width": 0.2}, {"color": "red", "from": "Reassemble", "to": "Air Anchor", "weight": 1, "width": 0.5}, {"color": "red", "from": "Air Anchor", "to": "Checkmate", "weight": 1, "width": 1.0}, {"color": "red", "from": "Double Check", "to": "Drill", "weight": 1, "width": 0.3333333333333333}, {"color": "red", "from": "Automaton Queen", "to": "Reassemble", "weight": 1, "width": 1.0}, {"color": "red", "from": "Checkmate", "to": "Wildfire", "weight": 1, "width": 1.0}, {"color": "red", "from": "Wildfire", "to": "Barrel/Field", "weight": 1, "width": 1.0}, {"color": "red", "from": "Double Check", "to": "Hypercharge", "weight": 1, "width": 1.0}, {"color": "red", "from": "Checkmate", "to": "Heated Split Shot", "weight": 1, "width": 1.0}, {"color": "red", "from": "Heated Split Shot", "to": "Double Check", "weight": 1, "width": 1.0}, {"color": "red", "from": "Double Check", "to": "Heated Slug Shot", "weight": 1, "width": 1.0}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": true,
+        "filter": [
+            "physics"
+        ]
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+                  // if this network requires displaying the configure window,
+                  // put it in its div
+                  options.configure["container"] = document.getElementById("config");
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
